@@ -14,7 +14,7 @@
 <link rel="preload" href="assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="overview" id="top">
 <!--
 THESIS: A recruiter reads Bennett's career as one process flow on an engineering drawing sheet, checked off by a blue progress band. It refuses the photo, big name, timeline-cards portfolio.
 OWN-WORLD: plotter-white sheet, ink line work in three weights, a zone border, DIN-style condensed caps (Barlow Condensed) with Barlow body, ISA-style section symbols and instrument bubbles, one blue accent band, and a color code per employer.
@@ -45,6 +45,9 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 <a class="skip" href="#experience">Skip to experience</a>
 
 <header class="dwg-header">
+  <a class="wordmark" href="#top" aria-label="Bennett Mende – back to top">
+    <img src="assets/bennett-mende-inter.svg" width="124" height="72" alt="Bennett Mende">
+  </a>
   <nav class="dwg-nav" aria-label="Sections">
     <a href="#experience">Experience</a>
     <a href="#education">Education</a>
@@ -58,9 +61,35 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 <main>
   <section class="hero" aria-labelledby="name">
     <div class="hero-top">
+      <div class="alpine-sky" aria-hidden="true">
+        <div class="choughs">
+          <svg class="chough" viewBox="0 0 30 18" focusable="false">
+            <defs>
+              <path id="chough-wing" d="M15 10Q10 3 1 4C6 5 10 7 12.5 10.6L15 11Z"/>
+              <path id="chough-body" d="m10 11 3.4-1.6 2.4-.2q1.6-1.3 2.7.1l1.8.6-2.2.3q-1.7 1.4-4.3.8L10 12Z"/>
+            </defs>
+            <use href="#chough-body"/>
+            <g class="wings"><use href="#chough-wing"/><use href="#chough-wing" transform="translate(30 -1) scale(-1 1)"/></g>
+          </svg>
+          <svg class="chough" viewBox="0 0 30 18" focusable="false">
+            <use href="#chough-body"/>
+            <g class="wings"><use href="#chough-wing"/><use href="#chough-wing" transform="translate(30 -1) scale(-1 1)"/></g>
+          </svg>
+          <svg class="chough" viewBox="0 0 30 18" focusable="false">
+            <use href="#chough-body"/>
+            <g class="wings"><use href="#chough-wing"/><use href="#chough-wing" transform="translate(30 -1) scale(-1 1)"/></g>
+          </svg>
+        </div>
+      </div>
       <div class="hero-title">
         <h1 id="name">Bennett Mende</h1>
         <p class="hero-sub">B.Sc. Industrial Engineering student at TU Berlin with a focus on data analytics, AI, and operations research. Currently working in strategic procurement at Siemens Energy, building Power BI dashboards, Alteryx workflows, and AI agents. Academic experience includes an exchange semester in IEOR at UC Berkeley, complemented by previous roles at EY and ABB.</p>
+      </div>
+      <div class="hero-portrait">
+        <img src="assets/bennett-mende-sunset.webp"
+             srcset="assets/bennett-mende-sunset-900.webp 900w, assets/bennett-mende-sunset.webp 2126w"
+             sizes="(max-width: 760px) min(84vw, 320px), min(36vw, 390px)"
+             width="2126" height="2411" alt="Bennett Mende at sunset" fetchpriority="high">
       </div>
     </div>
   </section>
@@ -69,14 +98,22 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     <div class="spine" aria-hidden="true"><div class="spine-yellow"></div></div>
 
     <section class="sheet-section" id="experience" aria-labelledby="experience-h">
-    <div class="gutter"><span class="tag-bubble" aria-label="Experience">↗</span></div>
+      <div class="gutter" aria-hidden="true">
+        <span class="tag-bubble">
+          <svg class="section-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/>
+            <rect x="2.5" y="7" width="19" height="13" rx="2"/>
+            <path d="M2.5 11.5Q12 15 21.5 11.5M12 12.5v2.8"/>
+          </svg>
+        </span>
+      </div>
       <div class="section-inner">
         <div class="section-head">
           <h2 id="experience-h">Experience</h2>
         </div>
 
         <div class="experience-list">
-          <div id="exp-se" class="experience-company unit" style="--code:#0e7c86">
+          <div id="exp-se" class="experience-company unit">
             <div class="unit-row">
               <h3 class="unit-name">Siemens Energy</h3>
               <span class="in-operation"><span>Current Role</span></span>
@@ -85,16 +122,53 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
               <div class="experience-entry-top">
                 <div class="experience-role-block">
                   <h3 class="experience-role">Working Student in Data Analytics &amp; AI in Procurement</h3>
-                  <div class="experience-location">Berlin, Germany</div>
+                  <div class="experience-location">Berlin, Germany
+                    <svg class="company-art wind-farm" viewBox="0 0 136 46" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <defs>
+                        <path id="blade" d="M0 0Q-2.6-4.1-.2-13.3Q1.5-9 1.1-4Z" fill="currentColor" stroke-width=".55"/>
+                        <g id="blades">
+                          <use href="#blade"/><use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(240)"/>
+                        </g>
+                      </defs>
+                      <circle cx="89" cy="21" r="15" fill="#ffb02e" stroke="none"/>
+                      <g class="breeze" stroke="#c06a20">
+                        <path pathLength="100" d="M1 14C19 14 29 6 47 10S78 17 96 10"/>
+                        <path pathLength="100" d="M12 23C29 20 44 26 63 22S104 11 133 17"/>
+                        <path pathLength="100" d="M1 27C27 26 33 31 56 26S93 33 126 22"/>
+                      </g>
+                      <path d="M1 36Q21 27 46 34T94 33T135 30M19 40Q32 37 52 41T97 39T129 37" stroke="#ba621c"/>
+                      <path d="M56.5 35 57.6 15h.8l1.1 20M111.9 29l.8-11h.6l.8 11"/>
+                      <g transform="translate(58 15)">
+                        <g class="rotor"><use href="#blades"/></g>
+                        <circle r="1.55" fill="#ffe5ab"/>
+                      </g>
+                      <g transform="translate(113 18) scale(.73) rotate(34)">
+                        <g class="rotor rotor-far"><use href="#blades"/></g>
+                        <circle r="1.55" fill="#ffe5ab"/>
+                      </g>
+                    </svg>
+                  </div>
                 </div>
-                <div class="experience-date"><span class="date-range"><time datetime="2026-06">Jun 2026</time> - Present · 4 mos</span></div>
+                <div class="experience-date"><span class="date-range"><time datetime="2026-06">Jun 2026</time> - Present · 4 months</span></div>
               </div>
             </article>
           </div>
 
-          <div id="exp-ey" class="experience-company unit" style="--code:#b8641b">
+          <div id="exp-ey" class="experience-company unit">
             <div class="unit-row">
               <h3 class="unit-name">EY</h3>
+              <svg class="company-art audit" viewBox="0 0 136 46" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="91" cy="20" r="17" fill="#ff9e4c" stroke="none"/>
+                <path d="M6 41h124M16 36h9m85 0h10M44 40V9h-5v31m-6 0V13h6"/>
+                <path d="M44 41V4h39l9 9v28Z" fill="#fff5df"/>
+                <path d="M83 4v9h9M51 11h20m-20 4h13M51 21h15m-15 7h15m-15 7h15M73 21h10m-10 7h10m-10 7h10" opacity=".8"/>
+                <g class="audit-lens">
+                  <path d="m88 29 12 11 3-3-12-11" fill="#ffd299"/>
+                  <circle cx="82" cy="21" r="11.5" fill="#ffddb0" stroke-width="1.8"/>
+                  <circle cx="82" cy="21" r="9" fill="#fff8eb" stroke-width=".85"/>
+                  <path class="audit-check" d="m77.5 21 3.2 3.2 6.3-7" pathLength="1" stroke-width="2.1"/>
+                </g>
+              </svg>
             </div>
             <article class="experience-entry">
               <div class="experience-entry-top">
@@ -102,9 +176,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                   <h3 class="experience-role">Intern in Auditing</h3>
                   <div class="experience-location">Berlin, Germany</div>
                 </div>
-                <div class="experience-date"><span class="date-range"><time datetime="2026-01">Jan 2026</time> - <time datetime="2026-04">Apr 2026</time> · 4 mos</span></div>
+                <div class="experience-date"><span class="date-range"><time datetime="2026-01">Jan 2026</time> - <time datetime="2026-04">Apr 2026</time> · 4 months</span></div>
               </div>
-              <div class="linkedin-copy">
+              <details class="linkedin-copy">
+                <summary>Responsibilities<span class="visually-hidden"> at EY</span></summary>
                 <p>Participated in the audits of statutory and consolidated financial statements for companies of various industries, legal forms, and sizes.</p>
                 <p>Key Responsibilities:</p>
                 <ul>
@@ -138,13 +213,32 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                   <li>Performed Journal Entry Testing (JET) to identify potential management override of controls</li>
                   <li>Execution of external confirmation procedures (Accounts Receivables/Payable)</li>
                 </ul>
-              </div>
+              </details>
             </article>
           </div>
 
-          <div id="exp-abb" class="experience-company unit" style="--code:#2a8a4a">
+          <div id="exp-abb" class="experience-company unit">
             <div class="unit-row">
               <h3 class="unit-name">ABB</h3>
+              <svg class="company-art factory" viewBox="0 0 136 46" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                <circle cx="94" cy="21" r="17" stroke="none" fill="#ff9165"/>
+                <path d="M5 40h126M12 40V26l18-9v9l18-9v9l18-9v23M18 31h7v4h-7zm12 0h7v4h-7zm12 0h7v4h-7zm12 0h7v4h-7z"/>
+                <path d="M73 40v-5l4-5h11l4 5v5m-19-5h19M106 40v-4h19v4" fill="#ffe4cf"/>
+                <path d="M111 36v-4h9v4" fill="#ee8865"/>
+                <g class="robot-arm" fill="#ffe6d4">
+                  <path d="M79 29 90 8q2-3 5-1t1 5L85 32Z"/>
+                  <g class="robot-elbow">
+                    <path d="M94 7 115 16 113 21 92 12Z"/>
+                    <g class="robot-wrist">
+                      <path d="M114 18v6m-5 5v-5h10v5"/>
+                      <circle cx="114" cy="18" r="2.2"/>
+                    </g>
+                    <circle cx="93" cy="10" r="3.7"/>
+                  </g>
+                  <circle cx="82" cy="30" r="4.3"/>
+                  <circle cx="82" cy="30" r="1.3" fill="currentColor" stroke="none"/>
+                </g>
+              </svg>
             </div>
             <article class="experience-entry">
               <div class="experience-entry-top">
@@ -152,9 +246,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                   <h3 class="experience-role">Working Student in Industrial Engineering</h3>
                   <div class="experience-location">Berlin, Germany</div>
                 </div>
-                <div class="experience-date"><span class="date-range"><time datetime="2025-05">May 2025</time> - <time datetime="2025-07">Jul 2025</time> · 3 mos</span></div>
+                <div class="experience-date"><span class="date-range"><time datetime="2025-05">May 2025</time> - <time datetime="2025-07">Jul 2025</time> · 3 months</span></div>
               </div>
-              <div class="linkedin-copy">
+              <details class="linkedin-copy">
+                <summary>Responsibilities<span class="visually-hidden"> at ABB</span></summary>
                 <p>Key Responsibilities:</p>
                 <ul>
                   <li>Developed standardized assembly instructions by consolidating previous assembly guidelines and incorporating worker-oriented details and notes to increase production efficiency and reduce errors</li>
@@ -165,7 +260,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                   <li>Supported the creation of overview documents summarizing all series projects and their specific characteristics</li>
                   <li>Assisted in the manufacturing of modules for auxiliary power converters</li>
                 </ul>
-              </div>
+              </details>
             </article>
             <article class="experience-entry no-details">
               <div class="experience-entry-top">
@@ -173,7 +268,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                   <h3 class="experience-role">Basic internship in Mechanical Engineering</h3>
                   <div class="experience-location">Berlin, Germany</div>
                 </div>
-                <div class="experience-date"><span class="date-range"><time datetime="2025-03">Mar 2025</time> - <time datetime="2025-05">May 2025</time> · 3 mos</span></div>
+                <div class="experience-date"><span class="date-range"><time datetime="2025-03">Mar 2025</time> - <time datetime="2025-05">May 2025</time> · 3 months</span></div>
               </div>
             </article>
             <article class="experience-entry no-details">
@@ -182,12 +277,12 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                   <h3 class="experience-role">Working Student in Industrial Engineering</h3>
                   <div class="experience-location">Berlin, Germany</div>
                 </div>
-                <div class="experience-date"><span class="date-range"><time datetime="2024-10">Oct 2024</time> - <time datetime="2025-03">Mar 2025</time> · 6 mos</span></div>
+                <div class="experience-date"><span class="date-range"><time datetime="2024-10">Oct 2024</time> - <time datetime="2025-03">Mar 2025</time> · 6 months</span></div>
               </div>
             </article>
           </div>
 
-          <div id="exp-cct" class="experience-company unit" style="--code:#1f5fbf">
+          <div id="exp-cct" class="experience-company unit">
             <div class="unit-row">
               <h3 class="unit-name">Company Consulting Team e. V.</h3>
             </div>
@@ -195,16 +290,35 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
               <div class="experience-entry-top">
                 <div class="experience-role-block">
                   <h3 class="experience-role">Student Consultant</h3>
-                  <div class="experience-location">Berlin, Germany</div>
+                  <div class="experience-location">Berlin, Germany
+                    <svg class="company-art consulting" viewBox="0 0 136 46" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="95" cy="20" r="18" fill="#f69789" stroke="none"/>
+                      <path d="M7 41h123M64 41l6-9m18 9-6-9m-6 0v9"/>
+                      <rect x="48" y="6" width="56" height="26" rx="1.3" fill="#fff0db" fill-opacity=".72"/>
+                      <path d="M46 6h60M46 32h60" stroke-width="2.2"/>
+                      <g class="growth-bars" fill="#dc6a5a" stroke="none">
+                        <rect x="56" y="24" width="6" height="4"/><rect x="67" y="20" width="6" height="8"/>
+                        <rect x="78" y="22" width="6" height="6"/><rect x="89" y="16" width="6" height="12"/>
+                      </g>
+                      <path class="growth-line" pathLength="100" d="M55 20 69 14.5 80 17 96 10.5m-6-.7 6 .7-2 5"/>
+                      <circle cx="33" cy="14" r="4.3" fill="#ffe6d7"/>
+                      <path d="M25 41v-15q0-5.5 5.5-5.5h5q2.5 0 5 2l3 2 7-5m-20 8v14m8 0v-14l4.5 2 7-5"/>
+                      <g fill="#ffdfd3">
+                        <circle cx="111" cy="25" r="4.2"/>
+                        <path d="M102 41v-4q0-5.5 9-5.5t9 5.5v4z"/>
+                      </g>
+                    </svg>
+                  </div>
                 </div>
-                <div class="experience-date"><span class="date-range"><time datetime="2024-06">Jun 2024</time> - <time datetime="2026-06">Jun 2026</time> · 2 yrs 1 mo</span></div>
+                <div class="experience-date"><span class="date-range"><time datetime="2024-06">Jun 2024</time> - <time datetime="2026-06">Jun 2026</time> · 2 years 1 month</span></div>
               </div>
-              <div class="linkedin-copy">
+              <details class="linkedin-copy">
+                <summary>Consulting projects</summary>
                 <p>MP Risk Management (Project Lead):</p>
                 <p>Led a team in developing a risk management system for the CCT, covering risk identification, risk analysis, risk evaluation, as well as risk treatment in alignment with ISO 31000 and ISO 9001 standards.</p>
                 <p>Lehwaldt und Kaplunow Consulting GbR (Project Member):</p>
                 <p>Contributed to the development of a market entry strategy for an entrepreneur, including market environment assessment, trend analysis, and competitor analysis.</p>
-              </div>
+              </details>
             </article>
             <article class="experience-entry">
               <div class="experience-entry-top">
@@ -212,16 +326,17 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                   <h3 class="experience-role">Head of Social Media</h3>
                   <div class="experience-location">Berlin, Germany</div>
                 </div>
-                <div class="experience-date"><span class="date-range"><time datetime="2024-08">Aug 2024</time> - <time datetime="2025-04">Apr 2025</time> · 9 mos</span></div>
+                <div class="experience-date"><span class="date-range"><time datetime="2024-08">Aug 2024</time> - <time datetime="2025-04">Apr 2025</time> · 9 months</span></div>
               </div>
-              <div class="linkedin-copy">
+              <details class="linkedin-copy">
+                <summary>Responsibilities<span class="visually-hidden"> as Head of Social Media</span></summary>
                 <p>Key Responsibilities:</p>
                 <ul>
                   <li>Led a team in creating social media content for the CCT across Instagram and LinkedIn</li>
                   <li>Planned and developed the CCT‘s contentplan</li>
                   <li>Contributed to adapting and modernizing the CCT‘s design for social media content</li>
                 </ul>
-              </div>
+              </details>
             </article>
             <article class="experience-entry">
               <div class="experience-entry-top">
@@ -229,16 +344,17 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                   <h3 class="experience-role">Deputy Head of External Communications</h3>
                   <div class="experience-location">Berlin, Germany</div>
                 </div>
-                <div class="experience-date"><span class="date-range"><time datetime="2024-08">Aug 2024</time> - <time datetime="2025-03">Mar 2025</time> · 8 mos</span></div>
+                <div class="experience-date"><span class="date-range"><time datetime="2024-08">Aug 2024</time> - <time datetime="2025-03">Mar 2025</time> · 8 months</span></div>
               </div>
-              <div class="linkedin-copy">
+              <details class="linkedin-copy">
+                <summary>Responsibilities<span class="visually-hidden"> in External Communications</span></summary>
                 <p>Key Responsibilities:</p>
                 <ul>
                   <li>Led interviews to recruit new members for the CCT</li>
                   <li>Partially organized weekly meetings for the external communications department</li>
                   <li>Contributed to developing the CCT‘s strategy for external communications with a focus on social media</li>
                 </ul>
-              </div>
+              </details>
             </article>
           </div>
         </div>
@@ -262,7 +378,23 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
         <dl class="utilities">
           <div class="utility">
-            <dt>Technische Universität Berlin</dt>
+            <dt>
+              <span>Technische Universität Berlin</span>
+              <svg class="campus-art berlin" viewBox="0 0 170 68" aria-hidden="true" focusable="false">
+                <circle cx="115" cy="33" r="25" fill="#ffb452" stroke="none"/>
+                <path d="M2 57h18m-9-6h10m119-4h14m-9 5h20M16 65h137" opacity=".55"/>
+                <g fill="#fff1d7">
+                  <path d="M20 65V46h25v19M125 65V46h25v19M17 46l15-6 13 5v3H17ZM125 45l13-5 15 6v2h-28Z"/>
+                  <path d="M42 25h86v4H42zM45 29h80v8H45zM43 37h84v3H43zM40 23h90v3H40z"/>
+                  <path d="M62 23v-3h46v3M70 20v-3h30v3"/>
+                </g>
+                <path d="M24 50v14m6-14v14m6-14v14m6-14v14m86-14v14m6-14v14m6-14v14m6-14v14M45 33h80" opacity=".7"/>
+                <path d="M47 40v24h5V40m8 0v24h5V40m8 0v24h5V40m14 0v24h5V40m8 0v24h5V40m8 0v24h5V40" fill="#fff1d7"/>
+                <path d="M46 42h7m6 0h7m6 0h7m12 0h7m6 0h7m6 0h7M43 64h84m-87 3h90" stroke-width="1.8"/>
+                <path d="m85 17-2-7-5-3 2 5 3 2m2 3 2-7 5-3-2 5-3 2M85 9V2m-2 3h4"/>
+                <path d="m72 17-2-6 3-2 1 4 3 1 1 3m20 0 2-6-3-2-1 4-3 1-1 3m-14-1-2-6 3 1m13 5 2-6-3 1" stroke-width="1.7"/>
+              </svg>
+            </dt>
             <dd class="u-degree">Bachelor of Science - BS, Industrial Engineering</dd>
             <dd class="u-period"><time datetime="2023-10">Oct 2023</time> - <time datetime="2027-10">Oct 2027</time></dd>
             <dd class="u-notes">
@@ -271,7 +403,19 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
             </dd>
           </div>
           <div class="utility">
-            <dt>University of California, Berkeley</dt>
+            <dt>
+              <span>University of California, Berkeley</span>
+              <svg class="campus-art berkeley" viewBox="0 0 170 68" aria-hidden="true" focusable="false">
+                <circle cx="68" cy="36" r="23" fill="#ffab70" stroke="none"/>
+                <path d="M3 53q19-12 38-5t33-3q17-13 34-4t32 4l21 8m-153 5q16-10 33-4t29-2m42-4q14 6 24 3t30 7" opacity=".65"/>
+                <path d="M9 65h154M38 65V54h29v11m-32-11 17-7 18 7Zm7 2v8m5-8v8m5-8v8m5-8v8m5-8v8M109 65V54h24v11m-26-11 12-6 16 6Zm7 3v7m5-7v7m5-7v7m5-7v7" fill="#ffefdb"/>
+                <path d="M79 66V21h15v45ZM78 21l8.5-17L95 21ZM86.5 4V1M77 21h19M77 32h19M78 34h17M77 65h19" fill="#fff2db"/>
+                <path d="M82 30v-5q1-3 2 0v5m5 0v-5q1-3 2 0v5M86.5 23v7M82 45v17m9-17v17M86.5 45v17M86.5 6l-3 14"/>
+                <circle cx="86.5" cy="39" r="3.6" fill="#fff9eb"/>
+                <path d="M86.5 37v2l1.6.8M25 66v-8m47 8v-9m29 9V53m42 13v-9M51 25h-9m-6 4H20m97-6h17m-11 4h20"/>
+                <path d="M25 60c-9 0-5-16 0-20 4 4 8 20 0 20ZM72 60c-7 0-4-15 0-19 4 4 7 19 0 19ZM101 58c-9 0-4-19 0-24 4 5 9 24 0 24ZM143 60c-9 0-4-16 0-20 4 4 9 20 0 20Z" fill="#ffdfbd"/>
+              </svg>
+            </dt>
             <dd class="u-degree">Industrial Engineering &amp; Operations Research (IEOR)</dd>
             <dd class="u-period"><time datetime="2025-08">Aug 2025</time> - <time datetime="2025-12">Dec 2025</time></dd>
             <dd class="u-notes">
@@ -291,8 +435,23 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
               </ul>
             </dd>
           </div>
-          <div class="utility">
-            <dt>Lloyd Gymnasium Bremerhaven</dt>
+          <div class="utility" id="lloyd">
+            <dt>
+              <span>Lloyd Gymnasium Bremerhaven</span>
+              <svg class="campus-art bremerhaven" viewBox="0 0 170 68" aria-hidden="true" focusable="false">
+                <circle cx="87" cy="33" r="24" fill="#ff976b" stroke="none"/>
+                <path d="M8 53h13m113-2h27M12 29h14m-7 4h11m96-13h16m-11 4h22" opacity=".6"/>
+                <!-- Atlantic Hotel Sail City, the curved glass façade facing the harbour. -->
+                <path d="M35 57V11l4-4v50m-4-46V2m4 5c16 10 28 29 30 50H39Z" fill="#fff0d9"/>
+                <path d="M41 12q18 17 22 45M41 20h8m-8 5h12m-12 5h15m-15 5h18m-18 5h20m-20 5h22m-22 5h23M33 15h15" stroke-width="1.1"/>
+                <path d="M18 57v-9h16v9M22 51h8"/>
+                <!-- Klimahaus and its curved glass panels. -->
+                <path d="M58 54Q72 31 104 30q31-2 45 13l-6 14H61Z" fill="#ffefdf"/>
+                <path d="M61 51q41-22 87-8M61 53q38-14 85-6M64 55q41-8 81-4M83 34q-10 9-9 22m24-25q-9 10-7 25m21-26q-5 9-4 26m16-24 2 24m9-20 5 20" stroke-width="1.05"/>
+                <path d="M6 57h157m-148 4h15m7 0h38m13 0h44m7 0h16M27 65h24m9 0h8m33 0h16m7 0h22"/>
+                <path d="M106 14q4-1 6 2 2-4 6-4m-18 8q2 0 4 2 1-3 4-3"/>
+              </svg>
+            </dt>
             <dd class="u-degree">Abitur</dd>
             <dd class="u-period"><time datetime="2023-06">Jun 2023</time></dd>
             <dd class="u-notes">Grade: 1,0 (on a scale of 1.0 to 4.0 with 1.0 being the best) Advanced courses taken: Maths and Physics</dd>

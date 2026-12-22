@@ -12,15 +12,15 @@
     { id: "tub", tag: "B.Sc.", symbol: "vessel", name: "TU Berlin", role: "Bachelor of Science - BS, Industrial Engineering", dates: "Oct 2023 - Oct 2027", code: "#15181c", href: "#education",
       instruments: [["LTX", "LaTeX"], ["C++", "C and C++ basics"], ["CAD", "CAD (Solid Edge and Fusion)"]], tenure: "Oct 2023 - Oct 2027" },
     { id: "cct", tag: "Consulting", symbol: "mixer", name: "Company Consulting Team", role: "Student Consultant", dates: "Jun 2024 - Jun 2026", code: "#1f5fbf", href: "#exp-cct",
-      instruments: [["XLS", "Excel"]], bypassUntilBefore: "se", bypassLabel: "Student Consultant · Jun 2024 - Jun 2026", tenure: "2 yrs 1 mo" },
+      instruments: [["XLS", "Excel"]], bypassUntilBefore: "se", bypassLabel: "Student Consultant · Jun 2024 - Jun 2026", tenure: "2 years 1 month" },
     { id: "abb", tag: "Engineering", symbol: "pump", name: "ABB", role: "Working Student in Industrial Engineering", dates: "Oct 2024 - Jul 2025", code: "#2a8a4a", href: "#exp-abb",
-      instruments: [["CAD", "CAD (Solid Edge and Fusion)"]], tenure: "10 mos" },
+      instruments: [["CAD", "CAD (Solid Edge and Fusion)"]], tenure: "10 months" },
     { id: "ucb", tag: "Exchange", symbol: "exchanger", name: "UC Berkeley", role: "Industrial Engineering & Operations Research (IEOR)", dates: "Aug 2025 - Dec 2025", code: "#15181c", href: "#education", raised: true,
-      instruments: [], tenure: "5 mos" },
+      instruments: [], tenure: "5 months" },
     { id: "ey", tag: "Audit", symbol: "filter", name: "EY", role: "Intern in Auditing", dates: "Jan 2026 - Apr 2026", code: "#b8641b", href: "#exp-ey",
-      instruments: [], tenure: "4 mos" },
+      instruments: [], tenure: "4 months" },
     { id: "se", tag: "Current role", symbol: "turbine", name: "Siemens Energy", role: "Working Student in Data Analytics & AI in Procurement", dates: "Jun 2026 - Present", code: "#0e7c86", href: "#exp-se", current: true,
-      instruments: [["PBI", "PowerBI"], ["PY", "Python"], ["ALT", "Alteryx"], ["PPT", "PowerPoint"]], tenure: "4 mos" }
+      instruments: [["PBI", "PowerBI"], ["PY", "Python"], ["ALT", "Alteryx"], ["PPT", "PowerPoint"]], tenure: "4 months" }
   ];
 
   /* ---------- SVG helpers ---------- */
@@ -340,12 +340,26 @@
   if (spine && body) {
     let ticking = false;
     let hasScrolled = false;
+    const education = document.querySelector("#education");
+    const syncSpineStart = () => {
+      if (!education) return;
+      const bodyTop = body.getBoundingClientRect().top + window.scrollY;
+      const educationTop = education.getBoundingClientRect().top + window.scrollY;
+      const sectionPadding = parseFloat(getComputedStyle(education).paddingTop) || 0;
+      const marker = education.querySelector(".tag-bubble");
+      const markerCenter = marker ? marker.offsetHeight / 2 : 0;
+      body.style.setProperty("--spine-start", `${educationTop - bodyTop + sectionPadding + markerCenter}px`);
+    };
+    syncSpineStart();
     const update = () => {
       ticking = false;
       if (!hasScrolled) return;
-      const rect = body.getBoundingClientRect();
       const readLine = window.innerHeight * 0.55;
-      const p = Math.min(1, Math.max(0, (readLine - rect.top) / rect.height));
+      const bodyTop = body.getBoundingClientRect().top + window.scrollY;
+      const spineStart = bodyTop + (parseFloat(getComputedStyle(body).getPropertyValue("--spine-start")) || 0);
+      const spineEnd = bodyTop + body.offsetHeight;
+      const readLineDocument = window.scrollY + readLine;
+      const p = Math.min(1, Math.max(0, (readLineDocument - spineStart) / (spineEnd - spineStart)));
       spine.style.setProperty("--progress", p.toFixed(4));
     };
     const onScroll = () => {
@@ -353,12 +367,116 @@
       if (!ticking) { ticking = true; requestAnimationFrame(update); }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", () => { syncSpineStart(); onScroll(); });
+    if ("ResizeObserver" in window) {
+      const resizeObserver = new ResizeObserver(() => { syncSpineStart(); onScroll(); });
+      resizeObserver.observe(body);
+    }
     spine.style.setProperty("--progress", "0");
   }
 
-  /* ---------- Password-gated project overview ---------- */
+  /* ---------- Career timeline ---------- */
 
+  const timeline = document.querySelector('.experience-list');
+  if (timeline) {
+    let queued = false;
+    const updateTimeline = () => {
+      queued = false;
+      const rect = timeline.getBoundingClientRect();
+      const progress = Math.max(0, Math.min(1, (innerHeight * .55 - rect.top) / rect.height));
+      timeline.style.setProperty('--timeline-progress', progress);
+    };
+    const scheduleTimeline = () => {
+      if (!queued) { queued = true; requestAnimationFrame(updateTimeline); }
+    };
+    addEventListener('scroll', scheduleTimeline, { passive: true });
+    addEventListener('resize', scheduleTimeline);
+    if ('ResizeObserver' in window) new ResizeObserver(scheduleTimeline).observe(timeline);
+    updateTimeline();
+  }
+
+  // Drafting marks drift across an even grid and retain the existing pointer response.
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  const canvas = document.createElement('canvas');
+  canvas.className = 'ambient-drawing';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.prepend(canvas);
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    let width = 0, height = 0, animation = 0, lastFrame = 0;
+    const pointer = { x: -1000, y: -1000 };
+    const drawingExclusions = Array.from(document.querySelectorAll(".experience-company, .experience-date, .campus-art"));
+    const seeded = n => {
+      const value = Math.sin(n * 12.9898 + 78.233) * 43758.5453;
+      return value - Math.floor(value);
+    };
+    let marks = [];
+    const buildMarks = () => {
+      const columns = Math.max(2, Math.ceil(width / 170));
+      const rows = Math.max(2, Math.ceil(height / 170));
+      marks = Array.from({ length: columns * rows }, (_, i) => {
+        const column = i % columns, row = Math.floor(i / columns);
+        return {
+          x: (column + .5 + (seeded(i * 2 + 1) - .5) * .24) / columns,
+          y: (row + .5 + (seeded(i * 2 + 2) - .5) * .24) / rows,
+          angle: i * 2.4, phase: i * .87, dx: 0, dy: 0
+        };
+      });
+    };
+    const resize = () => {
+      width = innerWidth; height = innerHeight;
+      const ratio = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = width * ratio; canvas.height = height * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      buildMarks();
+    };
+    const draw = time => {
+      animation = 0;
+      if (document.hidden) return;
+      if (!motionPreference.matches) animation = requestAnimationFrame(draw);
+      if (time - lastFrame < 32) return;
+      lastFrame = time;
+      ctx.clearRect(0, 0, width, height);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, width, height);
+      drawingExclusions.forEach(card => {
+        if (mq.matches && card.matches('.experience-date')) return;
+        const rect = card.getBoundingClientRect();
+        ctx.rect(rect.left - 1, rect.top - 1, rect.width + 2, rect.height + 2);
+      });
+      ctx.clip("evenodd");
+      marks.forEach(mark => {
+        const x = mark.x * width + Math.sin(time / 1400 + mark.phase) * 18;
+        const y = mark.y * height + Math.cos(time / 1800 + mark.phase) * 16;
+        const dx = x - pointer.x, dy = y - pointer.y;
+        const distance = Math.hypot(dx, dy);
+        const influence = Math.max(0, 1 - distance / 180);
+        mark.dx += ((dx / (distance || 1)) * influence * 20 - mark.dx) * .07;
+        mark.dy += ((dy / (distance || 1)) * influence * 20 - mark.dy) * .07;
+        ctx.save(); ctx.translate(x + mark.dx, y + mark.dy);
+        ctx.rotate(mark.angle + Math.sin(time / 2400 + mark.phase) * .24 + influence * .15);
+        ctx.beginPath(); ctx.moveTo(-10, -5); ctx.lineTo(0, 0); ctx.lineTo(10, -5);
+        ctx.strokeStyle = `rgba(97,107,124,${.14 + influence * .30})`;
+        ctx.lineWidth = influence > .15 ? 1.4 : 1.1; ctx.stroke(); ctx.restore();
+      });
+      ctx.restore();
+    };
+    const restart = () => {
+      cancelAnimationFrame(animation);
+      animation = 0;
+      if (!document.hidden) animation = requestAnimationFrame(draw);
+      else ctx.clearRect(0, 0, width, height);
+    };
+    addEventListener('pointermove', event => { pointer.x = event.clientX; pointer.y = event.clientY; }, { passive: true });
+    document.addEventListener('pointerleave', () => { pointer.x = pointer.y = -1000; });
+    addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', restart);
+    motionPreference.addEventListener('change', restart);
+    resize(); restart();
+  }
+
+  /* ---------- Password-gated project overview ---------- */
   const projectGate = document.querySelector("[data-project-gate]");
   if (projectGate) {
     const projectContent = document.querySelector("[data-project-content]");

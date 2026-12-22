@@ -446,6 +446,7 @@
         ctx.rect(rect.left - 1, rect.top - 1, rect.width + 2, rect.height + 2);
       });
       ctx.clip("evenodd");
+      const markColor = document.documentElement.dataset.theme === 'night' ? '151,199,255' : '97,107,124';
       marks.forEach(mark => {
         const x = mark.x * width + Math.sin(time / 1400 + mark.phase) * 18;
         const y = mark.y * height + Math.cos(time / 1800 + mark.phase) * 16;
@@ -457,7 +458,7 @@
         ctx.save(); ctx.translate(x + mark.dx, y + mark.dy);
         ctx.rotate(mark.angle + Math.sin(time / 2400 + mark.phase) * .24 + influence * .15);
         ctx.beginPath(); ctx.moveTo(-10, -5); ctx.lineTo(0, 0); ctx.lineTo(10, -5);
-        ctx.strokeStyle = `rgba(97,107,124,${.14 + influence * .30})`;
+        ctx.strokeStyle = `rgba(${markColor},${.14 + influence * .30})`;
         ctx.lineWidth = influence > .15 ? 1.4 : 1.1; ctx.stroke(); ctx.restore();
       });
       ctx.restore();

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="100" viewBox="0 0 900 100" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="cloud" x2="0" y2="1">
+      <stop stop-color="#fffdf3"/>
+      <stop offset=".65" stop-color="#fff8e4" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ffe8cb" stop-opacity=".42"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#cloud)">
+    <path d="M22 56Q38 51 59 51Q65 44 87 45Q104 28 126 36Q139 19 161 21Q186 19 199 39Q226 34 235 47Q257 46 264 51L300 55Q183 61 22 56Z"/>
+    <path d="M347 27Q365 24 372 24Q379 16 391 18Q401 6 420 10Q436 11 440 20Q455 18 460 24L492 27Q431 30 347 27Z"/>
+    <path d="M541 79L578 75Q591 64 611 68Q626 48 650 55Q663 39 689 44Q706 45 716 59Q729 57 739 66Q758 63 767 73L821 78Q698 83 541 79Z"/>
+    <path d="M762 22L789 20Q801 13 812 16Q821 9 836 12Q846 13 852 20L875 22Q833 25 762 22Z"/>
+  </g>
+  <g fill="#fff6e3" opacity=".66">
+    <path d="M60 63L229 61Q209 65 113 65ZM213 68L320 66Q311 70 213 68ZM363 33L453 32Q432 36 363 33Z"/>
+    <path d="M508 85L651 83Q617 88 508 85ZM620 89L779 84Q766 89 620 89ZM770 28H858Q846 31 770 28Z"/>
+  </g>
+</svg>

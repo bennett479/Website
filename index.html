@@ -54,7 +54,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     <a href="#experience">Experience</a>
     <a href="#education">Education</a>
     <a href="#skills">Skills</a>
-    <a href="#scholarships">Scholarship</a>
+    <a href="#scholarships">Scholarships</a>
     <a href="#languages">Languages</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -63,8 +63,35 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 <main>
   <section class="hero" aria-labelledby="name">
     <div class="landscape" aria-hidden="true">
-      <div class="clouds"></div>
-      <div class="night-sky"></div>
+      <div class="clouds">
+        <div class="sky-route plane-route">
+          <svg class="airliner" viewBox="0 0 124 30" fill="currentColor">
+            <defs>
+              <linearGradient id="contrail">
+                <stop stop-color="#fff" stop-opacity="0"/>
+                <stop offset="1" stop-color="#fff" stop-opacity=".93"/>
+              </linearGradient>
+            </defs>
+            <path d="M1 12.5 98 14M12 19 98 16" stroke="url(#contrail)" stroke-width="1.25"/>
+            <path d="M123 15q-2-2-6-2l-7 .1-10-10h-3l5.5 10.3-7 .4-4-3.8h-2l2.4 5-2.4 5h2l4-3.8 7 .4L97 27h3l10-10 7 .1q4 0 6-2.1Z"/>
+            <path d="M104 9h4m-4 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle class="nav-light" cx="98.5" cy="3.5" r="1.15" fill="white"/>
+          </svg>
+        </div>
+      </div>
+      <div class="night-sky">
+        <div class="sky-route satellite-route">
+          <svg class="satellite" viewBox="0 0 42 23" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" fill="none">
+            <path d="M5 11h32M21 7V2m-3 15 3 4 3-4" stroke-width="1.6"/>
+            <path d="M1 6h13v10H1zM28 6h13v10H28z" fill="#4981bf" stroke-width="1.2"/>
+            <path d="M5 6v10m5-10v10M32 6v10m5-10v10M1 11h13m14 0h13" stroke-width=".8"/>
+            <rect x="17" y="6" width="8" height="11" rx="1" fill="#ebf7ff"/>
+            <circle class="nav-light" cx="21" cy="2" r="1.65" fill="white"/>
+          </svg>
+        </div>
+        <span class="meteor meteor-high"></span>
+        <span class="meteor meteor-low"></span>
+      </div>
       <div class="setting-sun"></div>
       <div class="rising-moon"></div>
       <svg class="mountains" viewBox="0 0 1440 180" preserveAspectRatio="none" focusable="false">
@@ -97,13 +124,34 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         <p class="hero-sub">B.Sc. Industrial Engineering student at TU Berlin with a focus on data analytics, AI, and operations research. Currently working in strategic procurement at Siemens Energy, building Power BI dashboards, Alteryx workflows, and AI agents. Academic experience includes an exchange semester in IEOR at UC Berkeley, complemented by previous roles at EY and ABB.</p>
       </div>
       <div class="hero-portrait">
-        <img src="assets/bennett-mende-sunset.webp"
-             srcset="assets/bennett-mende-sunset-900.webp 900w, assets/bennett-mende-sunset.webp 2126w"
-             sizes="(max-width: 760px) min(84vw, 320px), min(36vw, 390px)"
-             width="2126" height="2411" alt="Bennett Mende at sunset" fetchpriority="high">
+        <div class="portrait-stage">
+          <img class="portrait-day" src="assets/bennett-mende-sunset-900.webp"
+               width="900" height="1021" alt="Bennett Mende" decoding="async">
+          <div class="portrait-reveal">
+            <img class="portrait-night" src="assets/bennett-mende-night-1000.webp"
+                 width="1000" height="1228" alt="" decoding="async">
+          </div>
+        </div>
       </div>
     </div>
   </section>
+
+  <a class="resume-link" href="#experience" aria-label="Resume – go to experience">
+    <svg class="resume-ridge" viewBox="0 0 200 32" fill="none" stroke="currentColor" aria-hidden="true">
+      <path d="M0 24h97l15-9 9 4 21-16 13 13 7-5 15 13h19M132 11l7 1 4-3 7 2"/>
+      <path d="M97 24l15-9 9 4 21-16 13 13 7-5 15 13Z" stroke="none" fill="currentColor" opacity=".12"/>
+      <circle cx="196" cy="24" r="3" fill="currentColor" stroke="none"/>
+    </svg>
+    <span>Resume</span>
+    <svg class="resume-ridge" viewBox="0 0 200 32" fill="none" stroke="currentColor" aria-hidden="true">
+      <path d="M0 24h97l15-9 9 4 21-16 13 13 7-5 15 13h19M132 11l7 1 4-3 7 2"/>
+      <path d="M97 24l15-9 9 4 21-16 13 13 7-5 15 13Z" stroke="none" fill="currentColor" opacity=".12"/>
+      <circle cx="196" cy="24" r="3" fill="currentColor" stroke="none"/>
+    </svg>
+    <svg class="resume-arrow" viewBox="0 0 24 15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+      <path d="m4 2 8 6 8-6m-13 7 5 4 5-4"/>
+    </svg>
+  </a>
 
   <div class="sheet-body">
     <div class="spine" aria-hidden="true"><div class="spine-yellow"></div></div>
@@ -160,7 +208,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                     </svg>
                   </div>
                 </div>
-                <div class="experience-date"><span class="date-range"><time datetime="2026-06">Jun 2026</time> - Present · 4 months</span></div>
+                <div class="experience-date">
+                  <span class="date-range"><time datetime="2026-06">Jun 2026</time> <span class="range-separator">–</span> Present</span>
+                  <span class="date-duration">4 months</span>
+                </div>
               </div>
             </article>
           </div>
@@ -187,7 +238,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                   <h3 class="experience-role">Intern in Auditing</h3>
                   <div class="experience-location">Berlin, Germany</div>
                 </div>
-                <div class="experience-date"><span class="date-range"><time datetime="2026-01">Jan 2026</time> - <time datetime="2026-04">Apr 2026</time> · 4 months</span></div>
+                <div class="experience-date">
+                  <span class="date-range"><time datetime="2026-01">Jan 2026</time> <span class="range-separator">–</span> <time datetime="2026-04">Apr 2026</time></span>
+                  <span class="date-duration">4 months</span>
+                </div>
               </div>
               <details class="linkedin-copy">
                 <summary>Responsibilities<span class="visually-hidden"> at EY</span></summary>
@@ -257,7 +311,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                   <h3 class="experience-role">Working Student in Industrial Engineering</h3>
                   <div class="experience-location">Berlin, Germany</div>
                 </div>
-                <div class="experience-date"><span class="date-range"><time datetime="2025-05">May 2025</time> - <time datetime="2025-07">Jul 2025</time> · 3 months</span></div>
+                <div class="experience-date">
+                  <span class="date-range"><time datetime="2025-05">May 2025</time> <span class="range-separator">–</span> <time datetime="2025-07">Jul 2025</time></span>
+                  <span class="date-duration">3 months</span>
+                </div>
               </div>
               <details class="linkedin-copy">
                 <summary>Responsibilities<span class="visually-hidden"> at ABB</span></summary>
@@ -279,7 +336,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                   <h3 class="experience-role">Basic internship in Mechanical Engineering</h3>
                   <div class="experience-location">Berlin, Germany</div>
                 </div>
-                <div class="experience-date"><span class="date-range"><time datetime="2025-03">Mar 2025</time> - <time datetime="2025-05">May 2025</time> · 3 months</span></div>
+                <div class="experience-date">
+                  <span class="date-range"><time datetime="2025-03">Mar 2025</time> <span class="range-separator">–</span> <time datetime="2025-05">May 2025</time></span>
+                  <span class="date-duration">3 months</span>
+                </div>
               </div>
             </article>
             <article class="experience-entry no-details">
@@ -288,7 +348,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                   <h3 class="experience-role">Working Student in Industrial Engineering</h3>
                   <div class="experience-location">Berlin, Germany</div>
                 </div>
-                <div class="experience-date"><span class="date-range"><time datetime="2024-10">Oct 2024</time> - <time datetime="2025-03">Mar 2025</time> · 6 months</span></div>
+                <div class="experience-date">
+                  <span class="date-range"><time datetime="2024-10">Oct 2024</time> <span class="range-separator">–</span> <time datetime="2025-03">Mar 2025</time></span>
+                  <span class="date-duration">6 months</span>
+                </div>
               </div>
             </article>
           </div>
@@ -321,7 +384,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                     </svg>
                   </div>
                 </div>
-                <div class="experience-date"><span class="date-range"><time datetime="2024-06">Jun 2024</time> - <time datetime="2026-06">Jun 2026</time> · 2 years 1 month</span></div>
+                <div class="experience-date">
+                  <span class="date-range"><time datetime="2024-06">Jun 2024</time> <span class="range-separator">–</span> <time datetime="2026-06">Jun 2026</time></span>
+                  <span class="date-duration">2 years 1 month</span>
+                </div>
               </div>
               <details class="linkedin-copy">
                 <summary>Consulting projects</summary>
@@ -337,7 +403,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                   <h3 class="experience-role">Head of Social Media</h3>
                   <div class="experience-location">Berlin, Germany</div>
                 </div>
-                <div class="experience-date"><span class="date-range"><time datetime="2024-08">Aug 2024</time> - <time datetime="2025-04">Apr 2025</time> · 9 months</span></div>
+                <div class="experience-date">
+                  <span class="date-range"><time datetime="2024-08">Aug 2024</time> <span class="range-separator">–</span> <time datetime="2025-04">Apr 2025</time></span>
+                  <span class="date-duration">9 months</span>
+                </div>
               </div>
               <details class="linkedin-copy">
                 <summary>Responsibilities<span class="visually-hidden"> as Head of Social Media</span></summary>
@@ -355,7 +424,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                   <h3 class="experience-role">Deputy Head of External Communications</h3>
                   <div class="experience-location">Berlin, Germany</div>
                 </div>
-                <div class="experience-date"><span class="date-range"><time datetime="2024-08">Aug 2024</time> - <time datetime="2025-03">Mar 2025</time> · 8 months</span></div>
+                <div class="experience-date">
+                  <span class="date-range"><time datetime="2024-08">Aug 2024</time> <span class="range-separator">–</span> <time datetime="2025-03">Mar 2025</time></span>
+                  <span class="date-duration">8 months</span>
+                </div>
               </div>
               <details class="linkedin-copy">
                 <summary>Responsibilities<span class="visually-hidden"> in External Communications</span></summary>
@@ -368,6 +440,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
               </details>
             </article>
           </div>
+          <span class="timeline-progress" aria-hidden="true"></span>
         </div>
       </div>
     </section>
@@ -507,10 +580,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     </section>
 
     <section class="sheet-section" id="scholarships" aria-labelledby="scholarships-h">
-      <div class="gutter"><span class="tag-bubble" aria-label="Scholarship">★</span></div>
+      <div class="gutter"><span class="tag-bubble" aria-label="Scholarships">★</span></div>
       <div class="section-inner">
         <div class="section-head">
-          <h2 id="scholarships-h">Scholarship</h2>
+          <h2 id="scholarships-h">Scholarships</h2>
         </div>
         <ul class="scholarship-list">
           <li>

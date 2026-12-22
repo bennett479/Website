@@ -333,70 +333,84 @@
     else window.addEventListener("resize", draw);
   }
 
-  /* ---------- Spine: highlighter follows the reader down the sheet ---------- */
+  /* ---------- Scroll progress and ambient drafting marks ---------- */
 
-  const spine = document.querySelector(".spine-yellow");
-  const body = document.querySelector(".sheet-body");
-  if (spine && body) {
-    let ticking = false;
-    let hasScrolled = false;
-    const education = document.querySelector("#education");
-    const syncSpineStart = () => {
-      if (!education) return;
-      const bodyTop = body.getBoundingClientRect().top + window.scrollY;
-      const educationTop = education.getBoundingClientRect().top + window.scrollY;
-      const sectionPadding = parseFloat(getComputedStyle(education).paddingTop) || 0;
-      const marker = education.querySelector(".tag-bubble");
-      const markerCenter = marker ? marker.offsetHeight / 2 : 0;
-      body.style.setProperty("--spine-start", `${educationTop - bodyTop + sectionPadding + markerCenter}px`);
-    };
-    syncSpineStart();
-    const update = () => {
-      ticking = false;
-      if (!hasScrolled) return;
-      const readLine = window.innerHeight * 0.55;
-      const bodyTop = body.getBoundingClientRect().top + window.scrollY;
-      const spineStart = bodyTop + (parseFloat(getComputedStyle(body).getPropertyValue("--spine-start")) || 0);
-      const spineEnd = bodyTop + body.offsetHeight;
-      const readLineDocument = window.scrollY + readLine;
-      const p = Math.min(1, Math.max(0, (readLineDocument - spineStart) / (spineEnd - spineStart)));
-      spine.style.setProperty("--progress", p.toFixed(4));
-    };
-    const onScroll = () => {
-      hasScrolled = true;
-      if (!ticking) { ticking = true; requestAnimationFrame(update); }
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", () => { syncSpineStart(); onScroll(); });
-    if ("ResizeObserver" in window) {
-      const resizeObserver = new ResizeObserver(() => { syncSpineStart(); onScroll(); });
-      resizeObserver.observe(body);
-    }
-    spine.style.setProperty("--progress", "0");
-  }
-
-  /* ---------- Career timeline ---------- */
-
+  const sheet = document.querySelector('.sheet-body');
+  const education = document.querySelector('#education');
+  const spine = document.querySelector('.spine');
   const timeline = document.querySelector('.experience-list');
-  if (timeline) {
-    let queued = false;
-    const updateTimeline = () => {
-      queued = false;
-      const rect = timeline.getBoundingClientRect();
-      const progress = Math.max(0, Math.min(1, (innerHeight * .55 - rect.top) / rect.height));
-      timeline.style.setProperty('--timeline-progress', progress);
-    };
-    const scheduleTimeline = () => {
-      if (!queued) { queued = true; requestAnimationFrame(updateTimeline); }
-    };
-    addEventListener('scroll', scheduleTimeline, { passive: true });
-    addEventListener('resize', scheduleTimeline);
-    if ('ResizeObserver' in window) new ResizeObserver(scheduleTimeline).observe(timeline);
-    updateTimeline();
+  const timelineFill = document.querySelector('.timeline-progress');
+  const spineFill = document.querySelector('.spine-yellow');
+  const cutouts = document.querySelectorAll('.experience-company, .experience-date, .campus-art');
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  let scrollTop = window.scrollY, viewportHeight = innerHeight;
+  let exclusions = [], rails = [], progressFrame = 0;
+
+  // Pause the sky and individual animated illustrations when they leave the viewport.
+  if ('IntersectionObserver' in window) {
+    const visibility = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        entry.target.classList.toggle('motion-paused', !entry.isIntersecting);
+      }
+    }, { rootMargin: '60px 0px' });
+    document.querySelectorAll('.hero, .company-art').forEach(el => visibility.observe(el));
   }
 
-  // Drafting marks drift across an even grid and retain the existing pointer response.
-  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  function paintProgress() {
+    progressFrame = 0;
+    const line = scrollTop + viewportHeight * .55;
+    for (const rail of rails) {
+      const value = Math.max(0, Math.min(1, (line - rail.top) / rail.height));
+      if (value === rail.value) continue;
+      rail.value = value;
+      rail.fill.style.transform = rail.align + 'scaleY(' + value + ')';
+    }
+  }
+
+  // Cache document coordinates together. Neither scrolling nor drawing a frame
+  // needs to measure the cards, even when a role's details have just expanded.
+  function measureSheet() {
+    scrollTop = window.scrollY;
+    viewportHeight = innerHeight;
+    const list = timeline.getBoundingClientRect();
+    const page = sheet.getBoundingClientRect();
+    const start = education.getBoundingClientRect().top
+      + parseFloat(getComputedStyle(education).paddingTop)
+      + education.querySelector('.tag-bubble').offsetHeight / 2;
+    exclusions = [];
+    for (const element of cutouts) {
+      if (mq.matches && element.classList.contains('experience-date')) continue;
+      const rect = element.getBoundingClientRect();
+      exclusions.push({
+        x: rect.left - 1, y: rect.top + scrollTop - 1,
+        w: rect.width + 2, h: rect.height + 2
+      });
+    }
+    rails = [{ fill: timelineFill, top: list.top + scrollTop, height: list.height, align: 'translateX(-50%) ' }];
+    if (!mq.matches) {
+      spine.style.top = (start - page.top) + 'px';
+      rails.push({ fill: spineFill, top: start + scrollTop, height: page.bottom - start, align: '' });
+    }
+    paintProgress();
+  }
+
+  if (timeline && sheet) {
+    addEventListener('scroll', () => {
+      scrollTop = window.scrollY;
+      if (!progressFrame) progressFrame = requestAnimationFrame(paintProgress);
+    }, { passive: true });
+    addEventListener('resize', measureSheet);
+    if ('ResizeObserver' in window) {
+      const sizes = new ResizeObserver(measureSheet);
+      document.querySelectorAll('.dwg-header, .hero, .resume-link, .sheet-body, .experience-list, .sheet-section')
+        .forEach(el => sizes.observe(el));
+    } else {
+      sheet.addEventListener('toggle', measureSheet, true);
+    }
+    document.fonts?.ready.then(measureSheet);
+    measureSheet();
+  }
+
   const canvas = document.createElement('canvas');
   canvas.className = 'ambient-drawing';
   canvas.setAttribute('aria-hidden', 'true');
@@ -404,72 +418,72 @@
   const ctx = canvas.getContext('2d');
   if (ctx) {
     let width = 0, height = 0, animation = 0, lastFrame = 0;
+    let lastPointerMove = -Infinity;
     const pointer = { x: -1000, y: -1000 };
-    const drawingExclusions = Array.from(document.querySelectorAll(".experience-company, .experience-date, .campus-art"));
     const seeded = n => {
       const value = Math.sin(n * 12.9898 + 78.233) * 43758.5453;
       return value - Math.floor(value);
     };
     let marks = [];
-    const buildMarks = () => {
+    const resize = () => {
+      width = innerWidth; height = innerHeight;
+      // Bound the pixel cost of the faint background on high-DPI screens.
+      const ratio = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(1800000 / (width * height)));
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       const columns = Math.max(2, Math.ceil(width / 170));
       const rows = Math.max(2, Math.ceil(height / 170));
       marks = Array.from({ length: columns * rows }, (_, i) => {
         const column = i % columns, row = Math.floor(i / columns);
         return {
-          x: (column + .5 + (seeded(i * 2 + 1) - .5) * .24) / columns,
-          y: (row + .5 + (seeded(i * 2 + 2) - .5) * .24) / rows,
+          x: (column + .5 + (seeded(i * 2 + 1) - .5) * .24) * width / columns,
+          y: (row + .5 + (seeded(i * 2 + 2) - .5) * .24) * height / rows,
           angle: i * 2.4, phase: i * .87, dx: 0, dy: 0
         };
       });
     };
-    const resize = () => {
-      width = innerWidth; height = innerHeight;
-      const ratio = Math.min(devicePixelRatio || 1, 2);
-      canvas.width = width * ratio; canvas.height = height * ratio;
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      buildMarks();
-    };
     const draw = time => {
-      animation = 0;
-      if (document.hidden) return;
-      if (!motionPreference.matches) animation = requestAnimationFrame(draw);
-      if (time - lastFrame < 32) return;
+      animation = requestAnimationFrame(draw);
+      // The drift needs fewer updates than the local pointer response.
+      if (time - lastFrame < (time - lastPointerMove < 700 ? 32 : 49)) return;
       lastFrame = time;
       ctx.clearRect(0, 0, width, height);
       ctx.save();
       ctx.beginPath();
       ctx.rect(0, 0, width, height);
-      drawingExclusions.forEach(card => {
-        if (mq.matches && card.matches('.experience-date')) return;
-        const rect = card.getBoundingClientRect();
-        ctx.rect(rect.left - 1, rect.top - 1, rect.width + 2, rect.height + 2);
-      });
-      ctx.clip("evenodd");
-      const markColor = document.documentElement.dataset.theme === 'night' ? '151,199,255' : '97,107,124';
-      marks.forEach(mark => {
-        const x = mark.x * width + Math.sin(time / 1400 + mark.phase) * 18;
-        const y = mark.y * height + Math.cos(time / 1800 + mark.phase) * 16;
+      for (const rect of exclusions) {
+        const y = rect.y - scrollTop;
+        if (y < height && y + rect.h > 0) ctx.rect(rect.x, y, rect.w, rect.h);
+      }
+      ctx.clip('evenodd');
+      ctx.strokeStyle = document.documentElement.dataset.theme === 'night' ? '#97c7ff' : '#616b7c';
+      for (const mark of marks) {
+        const x = mark.x + Math.sin(time / 1400 + mark.phase) * 18;
+        const y = mark.y + Math.cos(time / 1800 + mark.phase) * 16;
         const dx = x - pointer.x, dy = y - pointer.y;
-        const distance = Math.hypot(dx, dy);
+        const distance = Math.sqrt(dx * dx + dy * dy);
         const influence = Math.max(0, 1 - distance / 180);
         mark.dx += ((dx / (distance || 1)) * influence * 20 - mark.dx) * .07;
         mark.dy += ((dy / (distance || 1)) * influence * 20 - mark.dy) * .07;
         ctx.save(); ctx.translate(x + mark.dx, y + mark.dy);
         ctx.rotate(mark.angle + Math.sin(time / 2400 + mark.phase) * .24 + influence * .15);
         ctx.beginPath(); ctx.moveTo(-10, -5); ctx.lineTo(0, 0); ctx.lineTo(10, -5);
-        ctx.strokeStyle = `rgba(${markColor},${.14 + influence * .30})`;
+        ctx.globalAlpha = .14 + influence * .30;
         ctx.lineWidth = influence > .15 ? 1.4 : 1.1; ctx.stroke(); ctx.restore();
-      });
+      }
       ctx.restore();
     };
     const restart = () => {
       cancelAnimationFrame(animation);
-      animation = 0;
-      if (!document.hidden) animation = requestAnimationFrame(draw);
-      else ctx.clearRect(0, 0, width, height);
+      if (document.hidden || motionPreference.matches) return;
+      animation = requestAnimationFrame(draw);
     };
-    addEventListener('pointermove', event => { pointer.x = event.clientX; pointer.y = event.clientY; }, { passive: true });
+    addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch') return;
+      pointer.x = event.clientX; pointer.y = event.clientY;
+      lastPointerMove = performance.now();
+    }, { passive: true });
     document.addEventListener('pointerleave', () => { pointer.x = pointer.y = -1000; });
     addEventListener('resize', resize);
     document.addEventListener('visibilitychange', restart);

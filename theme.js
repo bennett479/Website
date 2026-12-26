@@ -1,4 +1,4 @@
-// Read the choice before the first paint, including on the two secondary pages.
+// Read the choice before the first paint on every page.
 (() => {
   const key = 'bennett-mende-theme';
   const root = document.documentElement;
@@ -26,7 +26,7 @@
     toggle.type = 'button';
     toggle.className = 'theme-toggle';
     toggle.setAttribute('role', 'switch');
-    toggle.setAttribute('aria-label', 'Night mode');
+    toggle.setAttribute('aria-label', root.lang === 'de' ? 'Nachtmodus' : 'Night mode');
     toggle.setAttribute('aria-checked', String(root.dataset.theme === 'night'));
     toggle.innerHTML = `
       <svg class="sun-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">

@@ -1,6 +1,6 @@
 /* The Process Sheet: draws the career flow diagram and the scroll-linked
    highlighter on the sheet's spine.
-   Content lives in the NODES array below so it can be edited in one place. */
+   The career diagram uses the same dates for both languages. */
 
 (function () {
   "use strict";
@@ -8,20 +8,30 @@
   const NS = "http://www.w3.org/2000/svg";
   /* ---------- Data: one unit per stop on the line, in chronological order ---------- */
 
-  const NODES = [
-    { id: "tub", tag: "B.Sc.", symbol: "vessel", name: "TU Berlin", role: "Bachelor of Science - BS, Industrial Engineering", dates: "Oct 2023 - Oct 2027", code: "#15181c", href: "#education",
-      instruments: [["LTX", "LaTeX"], ["C++", "C and C++ basics"], ["CAD", "CAD (Solid Edge and Fusion)"]], tenure: "Oct 2023 - Oct 2027" },
-    { id: "cct", tag: "Consulting", symbol: "mixer", name: "Company Consulting Team", role: "Student Consultant", dates: "Jun 2024 - Jun 2026", code: "#1f5fbf", href: "#exp-cct",
-      instruments: [["XLS", "Excel"]], bypassUntilBefore: "se", bypassLabel: "Student Consultant · Jun 2024 - Jun 2026", tenure: "2 years 1 month" },
-    { id: "abb", tag: "Engineering", symbol: "pump", name: "ABB", role: "Working Student in Industrial Engineering", dates: "Oct 2024 - Jul 2025", code: "#2a8a4a", href: "#exp-abb",
-      instruments: [["CAD", "CAD (Solid Edge and Fusion)"]], tenure: "10 months" },
-    { id: "ucb", tag: "Exchange", symbol: "exchanger", name: "UC Berkeley", role: "Industrial Engineering & Operations Research (IEOR)", dates: "Aug 2025 - Dec 2025", code: "#15181c", href: "#education", raised: true,
-      instruments: [], tenure: "5 months" },
-    { id: "ey", tag: "Audit", symbol: "filter", name: "EY", role: "Intern in Auditing", dates: "Jan 2026 - Apr 2026", code: "#b8641b", href: "#exp-ey",
-      instruments: [], tenure: "4 months" },
-    { id: "se", tag: "Current role", symbol: "turbine", name: "Siemens Energy", role: "Working Student in Data Analytics & AI in Procurement", dates: "Jun 2026 - Present", code: "#0e7c86", href: "#exp-se", current: true,
-      instruments: [["PBI", "PowerBI"], ["PY", "Python"], ["ALT", "Alteryx"], ["PPT", "PowerPoint"]], tenure: "4 months" }
-  ];
+  const { text, month, duration } = siteLanguage;
+  let NODES;
+
+  function careerStops() {
+    const cad = ["CAD", text("CAD (Solid Edge and Fusion)", "CAD (Solid Edge und Fusion)")];
+    const stops = [
+      { id: "tub", tag: "B.Sc.", symbol: "vessel", name: "TU Berlin", role: text("Bachelor of Science - BS, Industrial Engineering", "Bachelor of Science (B.Sc.) in Wirtschaftsingenieurwesen"), from: "2023-10", to: "2027-10", code: "#15181c", href: "#education",
+        instruments: [["LTX", "LaTeX"], ["C++", text("C and C++ basics", "C und C++ (Grundlagen)")], cad] },
+      { id: "cct", tag: text("Consulting", "Beratung"), symbol: "mixer", name: "Company Consulting Team", role: "Student Consultant", from: "2024-06", to: "2026-06", code: "#1f5fbf", href: "#exp-cct",
+        instruments: [["XLS", "Excel"]], bypassUntilBefore: "se", months: 25 },
+      { id: "abb", tag: text("Engineering", "Technik"), symbol: "pump", name: "ABB", role: "Working Student in Industrial Engineering", from: "2024-10", to: "2025-07", code: "#2a8a4a", href: "#exp-abb",
+        instruments: [cad], months: 10 },
+      { id: "ucb", tag: text("Exchange", "Austausch"), symbol: "exchanger", name: "UC Berkeley", role: "Industrial Engineering & Operations Research (IEOR)", from: "2025-08", to: "2025-12", code: "#15181c", href: "#education", raised: true,
+        instruments: [], months: 5 },
+      { id: "ey", tag: text("Audit", "Wirtschaftsprüfung"), symbol: "filter", name: "EY", role: "Intern in Auditing", from: "2026-01", to: "2026-04", code: "#b8641b", href: "#exp-ey",
+        instruments: [], months: 4 },
+      { id: "se", tag: text("Current role", "Aktuelle Position"), symbol: "turbine", name: "Siemens Energy", role: "Working Student in Data Analytics & AI in Procurement", from: "2026-06", code: "#0e7c86", href: "#exp-se", current: true,
+        instruments: [["PBI", "PowerBI"], ["PY", "Python"], ["ALT", "Alteryx"], ["PPT", "PowerPoint"]], months: 4 }
+    ];
+    return stops.map(stop => {
+      const dates = month(stop.from) + " – " + (stop.to ? month(stop.to) : text("Present", "heute"));
+      return { ...stop, dates, tenure: stop.months ? duration(stop.months) : dates };
+    });
+  }
 
   /* ---------- SVG helpers ---------- */
 
@@ -97,20 +107,22 @@
     g.append(el("circle", { cx: x, cy: y, r: r || 20, class: "bubble-c" }));
     g.append(txt(x, y + 4, code, "bubble-t"));
     const title = el("title"); title.textContent = label; g.append(title);
-    if (labelDy) g.append(txt(x, y + labelDy, label, "bubble-l"));
+    if (labelDy) {
+      wrap(label, 15).forEach((line, i) => g.append(txt(x, y + labelDy + i * 12, line, "bubble-l")));
+    }
     return g;
   }
   function nodeLink(node) {
     const target = location.pathname.endsWith("career-flow.html") ? `index.html${node.href}` : node.href;
     const a = el("a", { class: "node", href: target, style: `--code:${node.code}` });
-    a.setAttribute("aria-label", `${node.name}: ${node.role}, ${node.dates}. Jump to details.`);
+    a.setAttribute("aria-label", `${node.name}: ${node.role}, ${node.dates}. ${text("Jump to details.", "Zu den Details.")}`);
     return a;
   }
 
   /* ---------- Horizontal layout (desktop) ---------- */
 
   function buildHorizontal(svg) {
-    const W = 1200, lineY = 280, raise = 118, top = 18, H = 458;
+    const W = 1200, lineY = 280, raise = 118, top = 18, H = 494;
     svg.setAttribute("viewBox", `0 ${top} ${W} ${H - top}`);
     const xs = NODES.map((_, i) => 110 + i * 196);
     const ys = NODES.map(n => (n.raised ? lineY - raise : lineY));
@@ -145,7 +157,7 @@
       const bp = el("path", { d: `M${x1},${lineY} V${yTop} H${x2} V${lineY}`, class: "line-bypass", style: `--code:${n.code}` });
       svg.append(bp);
       svg.append(el("polygon", { points: `${x2 - 5},${lineY - 20} ${x2 + 5},${lineY - 20} ${x2},${lineY - 9}`, class: "arrow", style: `fill:${n.code}` }));
-      const bl = txt((x1 + x2) / 2, yTop - 10, n.bypassLabel, "bypass-l", "middle");
+      const bl = txt((x1 + x2) / 2, yTop - 10, n.role + " · " + n.dates, "bypass-l", "middle");
       bl.style.setProperty("--code", n.code);
       svg.append(bl);
     });
@@ -159,12 +171,10 @@
 
       // Tag + color swatch above the symbol
       const labelBelow = n.raised || n.id === "cct";
-      const maxW = 170;
       if (!labelBelow) {
         // label block above: dates, role (1-2 lines), name, tag
         const roleLines = wrap(n.role, 30);
-        let ty = y - 62;
-        a.append(txt(x, ty, n.tag, "node-tag", "middle")); ty -= 0;
+        a.append(txt(x, y - 62, n.tag, "node-tag", "middle"));
         a.append(el("line", { x1: x - 12, y1: y - 46, x2: x + 12, y2: y - 46, class: "code-swatch" }));
         const nameY = y - 62 - 20;
         a.append(txt(x, nameY, n.name, "node-name", "middle"));
@@ -174,24 +184,24 @@
       } else {
         const below = y + (n.raised ? 40 : 50);
         a.append(el("line", { x1: x - 12, y1: below - 4, x2: x + 12, y2: below - 4, class: "code-swatch" }));
-        a.append(txt(x, below + 12, n.tag + "   " + n.name, "node-name", "middle"));
-        const roleLines = n.raised ? [n.role] : wrap(n.role, 34);
-        roleLines.forEach((l, k) => a.append(txt(x, below + 29 + k * 15, l, "node-role", "middle")));
-        a.append(txt(x, below + 30 + roleLines.length * 15, n.dates, "node-dates", "middle"));
+        a.append(txt(x, below + 11, n.tag, "node-tag", "middle"));
+        a.append(txt(x, below + 30, n.name, "node-name", "middle"));
+        const roleLines = wrap(n.role, 30);
+        roleLines.forEach((l, k) => a.append(txt(x, below + 47 + k * 15, l, "node-role", "middle")));
+        a.append(txt(x, below + 49 + roleLines.length * 15, n.dates, "node-dates", "middle"));
       }
-      void maxW;
       svg.append(a);
 
       // Instruments
       const insts = n.instruments;
       if (insts.length) {
         const above = labelBelow; // bubbles go opposite the label
-        const by = n.raised ? y - 66 : (above ? y - 78 : y + 88);
-        const spacing = insts.some(p => p[1].length > 10) ? 92 : 48;
+        const by = above ? y - 88 : y + (n.current ? 108 : 88);
+        const spacing = insts.some(p => p[1].length > 10) ? 78 : 48;
         const x0 = x - ((insts.length - 1) * spacing) / 2;
         const g = el("g");
         // leader from symbol edge to bubble bus
-        const symEdge = above ? y - (n.symbol === "mixer" ? 56 : 36) : y + 36;
+        const symEdge = above ? y - (n.symbol === "mixer" ? 56 : 36) : y + (n.current ? 70 : 36);
         const busY = above ? by + 22 : by - 22;
         g.append(el("path", { d: `M${x},${symEdge} V${busY} M${x0},${busY} H${x0 + (insts.length - 1) * spacing}`, class: "leader" }));
         insts.forEach((p, k) => {
@@ -204,9 +214,9 @@
 
       if (n.current) {
         const g = el("g");
-        g.append(el("path", { d: `M${x},${y + 34} V${y + 62}`, class: "leader" }));
-        g.append(el("rect", { x: x - 66, y: y + 62, width: 132, height: 24, class: "status-box" }));
-        g.append(txt(x, y + 78, "CURRENT ROLE · 06/2026", "status-t"));
+        g.append(el("path", { d: `M${x},${y + 26} V${y + 46}`, class: "leader" }));
+        g.append(el("rect", { x: x - 74, y: y + 46, width: 148, height: 24, class: "status-box" }));
+        g.append(txt(x, y + 62, text("CURRENT ROLE", "AKTUELL") + " · " + n.from.split("-").reverse().join("/"), "status-t"));
         svg.append(g);
       }
     });
@@ -232,7 +242,7 @@
 
   function buildVertical(svg) {
     const W = 360, step = 150, lineX = 52, top = 30;
-    const H = top + (NODES.length - 1) * step + 120;
+    const H = top + (NODES.length - 1) * step + 176;
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     const ys = NODES.map((_, i) => top + 40 + i * step);
     const xs = NODES.map(n => (n.raised ? lineX + 40 : lineX));
@@ -255,7 +265,7 @@
       const y1 = ys[i] + 40, y2 = ys[j] - 60, bx = 18;
       svg.append(el("path", { d: `M${lineX},${y1} H${bx} V${y2} H${lineX}`, class: "line-bypass", style: `--code:${n.code}` }));
       svg.append(el("polygon", { points: `${lineX - 16},${y2 - 5} ${lineX - 16},${y2 + 5} ${lineX - 5},${y2}`, class: "arrow", style: `fill:${n.code}` }));
-      const t = txt(bx - 6, (y1 + y2) / 2, "Consulting in parallel · 06/2024 – 06/2026", "bypass-l", "middle");
+      const t = txt(bx - 6, (y1 + y2) / 2, text("Consulting in parallel", "Parallel in der Beratung") + " · " + n.dates, "bypass-l", "middle");
       t.setAttribute("transform", `rotate(-90 ${bx - 6} ${(y1 + y2) / 2})`);
       t.style.setProperty("--code", n.code);
       svg.append(t);
@@ -284,8 +294,8 @@
       }
       if (n.current) {
         const g = el("g");
-        g.append(el("rect", { x: lx, y: rowY - 12, width: 132, height: 24, class: "status-box" }));
-        g.append(txt(lx + 66, rowY + 4, "CURRENT ROLE · 06/2026", "status-t"));
+        g.append(el("rect", { x: lx, y: rowY + 23, width: 148, height: 24, class: "status-box" }));
+        g.append(txt(lx + 74, rowY + 39, text("CURRENT ROLE", "AKTUELL") + " · " + n.from.split("-").reverse().join("/"), "status-t"));
         svg.append(g);
       }
     });
@@ -297,6 +307,7 @@
   const svg = document.querySelector(".pfd-svg");
   const mq = window.matchMedia("(max-width: 760px)");
   function build() {
+    NODES = careerStops();
     const keep = Array.from(svg.children).filter(c => c.tagName === "title" || c.tagName === "desc");
     svg.replaceChildren(...keep);
     if (mq.matches) buildVertical(svg);
@@ -305,6 +316,7 @@
   if (svg) {
     build();
     mq.addEventListener("change", build);
+    document.addEventListener("site-language-change", build);
   }
 
   /* ---------- Revision cloud outline ---------- */
@@ -400,6 +412,7 @@
       if (!progressFrame) progressFrame = requestAnimationFrame(paintProgress);
     }, { passive: true });
     addEventListener('resize', measureSheet);
+    document.addEventListener("site-language-change", measureSheet);
     if ('ResizeObserver' in window) {
       const sizes = new ResizeObserver(measureSheet);
       document.querySelectorAll('.dwg-header, .hero, .resume-link, .sheet-body, .experience-list, .sheet-section')
@@ -491,6 +504,45 @@
     resize(); restart();
   }
 
+  // Keep the decorative layers out of the phone's image preview and drag menu.
+  const portrait = document.querySelector('.hero-portrait');
+  portrait?.addEventListener('contextmenu', event => event.preventDefault());
+  portrait?.addEventListener('dragstart', event => event.preventDefault());
+
+  // Create the external booking frame only on explicit activation. The link
+  // remains usable without JS, and closing destroys the embedded session.
+  const meeting = document.querySelector(".meeting-dialog");
+  if (meeting && meeting.showModal) {
+    const launch = document.querySelector(".meeting-action");
+    const calendar = meeting.querySelector(".meeting-calendar");
+    const loading = calendar.querySelector('[role="status"]');
+    launch.setAttribute("aria-haspopup", "dialog");
+    launch.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (meeting.open) return;
+      meeting.showModal();
+      loading.hidden = false;
+      const frame = document.createElement("iframe");
+      frame.title = text("Book a 1:1 with Bennett on Zeeg", "1:1 mit Bennett bei Zeeg buchen");
+      frame.referrerPolicy = "no-referrer";
+      const url = new URL(launch.href);
+      url.searchParams.set("isIframe", "1");
+      url.searchParams.set("embed_layout", calendar.clientWidth >= 600 ? "desktop" : "mobile");
+      url.searchParams.set("redirect_parent", "false");
+      url.searchParams.set("hide_details", "1");
+      url.searchParams.set("primary_color", document.documentElement.dataset.theme === "night" ? "275da6" : "983e26");
+      frame.addEventListener("load", () => { loading.hidden = true; }, {once: true});
+      frame.src = url.href;
+      calendar.append(frame);
+    });
+    meeting.querySelector("button").addEventListener("click", () => meeting.close());
+    meeting.addEventListener("click", event => {
+      if (event.target === meeting) meeting.close();
+    });
+    meeting.addEventListener("close", () => calendar.querySelector("iframe")?.remove());
+  }
+
   /* ---------- Password-gated project overview ---------- */
   const projectGate = document.querySelector("[data-project-gate]");
   if (projectGate) {
@@ -505,30 +557,361 @@
       const digest = await crypto.subtle.digest("SHA-256", bytes);
       return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
     };
-    const reveal = () => {
-      projectGate.hidden = true;
-      projectContent.hidden = false;
-      try { sessionStorage.setItem(sessionKey, "granted"); } catch (_) { /* storage may be disabled */ }
+    const page = document.querySelector(".projects-page");
+    const showPassword = form.querySelector(".show-password");
+    const unlock = form.querySelector('[type="submit"]');
+    const request = form.querySelector(".request-access");
+    // Keep active notices bilingual even when the language changes mid-request.
+    const messages = new Map();
+    function message(node, en, de) {
+      if (en) messages.set(node, [en, de]);
+      else messages.delete(node);
+      node.textContent = en ? text(en, de) : "";
+    }
+    const changeVisibility = visible => {
+      input.type = visible ? "text" : "password";
+      showPassword.setAttribute("aria-label", visible ? text("Hide password", "Passwort ausblenden") : text("Show password", "Passwort anzeigen"));
     };
+    changeVisibility(input.type === "text");
+    showPassword.addEventListener("click", () => changeVisibility(input.type === "password"));
+    const stage = page.querySelector(".project-stage");
+    const wave = page.querySelector(".unlock-wave");
+    const lock = page.querySelector(".summit-lock");
+    const relock = projectContent.querySelector(".lock-projects");
+    const shackle = lock.querySelector(".shackle");
+    const check = lock.querySelector(".lock-check");
+    const hole = lock.querySelector(".keyhole");
+    const trail = page.querySelector(".lit-trail");
+    let switching = false;
+
+    // Index the category and its own projects together. No search terms leave this page.
+    const search = projectContent.querySelector("#project-search");
+    const feedback = projectContent.querySelector(".search-feedback");
+    const normalize = value => value.toLowerCase().normalize("NFD")
+      .replace(/\p{M}/gu, "").replace(/ß/g, "ss").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    const folders = Array.from(projectContent.querySelectorAll(".folder-card"), card => {
+      const indexText = node => normalize([node.textContent, node.dataset.de, node.dataset.keywords].join(" "));
+      const category = indexText(card.querySelector("h3")) + " " + normalize(card.dataset.keywords || "");
+      const projects = Array.from(card.querySelectorAll(".folder-projects li"), item =>
+        ({item, terms: category + " " + indexText(item)}));
+      return {card, category, projects};
+    });
+    function filterProjects() {
+      const query = normalize(search.value);
+      const words = query.split(" ");
+      const matches = haystack => words.every(word => haystack.includes(word));
+      let count = 0;
+      for (const {card, category, projects} of folders) {
+        for (const {item, terms} of projects) item.hidden = !matches(terms);
+        card.hidden = !matches(category) && !projects.some(({item}) => !item.hidden);
+        if (!card.hidden) count++;
+      }
+      feedback.textContent = !query ? "" : count === 0
+        ? text("No matches. Try another project name or category.", "Keine Treffer. Versuche einen anderen Projektnamen oder eine andere Kategorie.")
+        : count === 1 ? text("1 matching folder", "1 passender Ordner")
+          : text(count + " matching folders", count + " passende Ordner");
+    }
+    search.addEventListener("input", filterProjects);
+    document.addEventListener("site-language-change", filterProjects);
+
+    function displayProjects(open, focus = true) {
+      if (!open) search.value = "";
+      filterProjects();
+      page.classList.toggle("is-unlocked", open);
+      projectGate.hidden = open;
+      projectContent.hidden = !open;
+      projectGate.inert = projectContent.inert = false;
+      input.value = "";
+      changeVisibility(false);
+      message(status);
+      unlock.disabled = request.disabled = showPassword.disabled = input.readOnly = false;
+      if (focus) {
+        const target = open ? document.querySelector("#project-content-title") : input;
+        target.focus({preventScroll: true});
+      }
+    }
+
+    // One timeline for the trail, latch and expanding wave. A session restore
+    // calls displayProjects directly, so it never replays the opening sequence.
+    async function switchProjects(open) {
+      if (switching) return;
+      switching = true;
+      const animations = [];
+      const finish = () => animations.forEach(animation => animation.finish());
+      const play = (element, frames, delay, duration, easing = "ease-in-out") => {
+        animations.push(element.animate(frames, { delay, duration, easing, fill: "both" }));
+      };
+      try {
+        try {
+          if (open) sessionStorage.setItem(sessionKey, "granted");
+          else sessionStorage.removeItem(sessionKey);
+        } catch (_) { /* Access also works for this page without session storage. */ }
+        if (motionPreference.matches || !lock.animate) return;
+
+        input.blur();
+        input.value = "";
+        changeVisibility(false);
+        projectGate.inert = projectContent.inert = true;
+        page.classList.toggle("is-unlocked", open);
+        const shut = "translateY(0px) rotate(0deg)";
+        const lifted = "translateY(-13px) rotate(-23deg)";
+        const detached = "translateY(-15px) rotate(0deg)";
+        const top = lock.getBoundingClientRect().top;
+        const header = document.querySelector(".dwg-header");
+        if (top < Math.max(42, header.getBoundingClientRect().bottom + 8)) {
+          lock.scrollIntoView({block: "center", behavior: "smooth"});
+        }
+
+        if (open) {
+          play(trail, {strokeDashoffset: [1, 0]}, 0, 900, "cubic-bezier(.36,0,.62,1)");
+          play(hole, {opacity: [1, 0]}, 880, 110);
+          play(lock, {transform: ["scale(1)", "scale(.94)", "scale(1.09)", "scale(1)"]}, 840, 480);
+          play(shackle, {transform: [shut, detached, lifted]}, 900, 380, "cubic-bezier(.3,.1,.18,1.12)");
+          play(check, [
+            {opacity: 0, strokeDashoffset: 1},
+            {opacity: 1, strokeDashoffset: .97, offset: .12},
+            {opacity: 1, strokeDashoffset: 0}
+          ], 1030, 270);
+          projectContent.hidden = false;
+          stage.classList.add("is-sweeping");
+          wave.hidden = false;
+
+          // Map the centre of the SVG lock into each layer's own coordinates.
+          const halo = lock.querySelector("circle").getBoundingClientRect();
+          const x = halo.left + halo.width / 2, y = halo.top + halo.height / 2;
+          const area = stage.getBoundingClientRect();
+          const reach = Math.hypot(Math.max(x - area.left, area.right - x), area.bottom - y) + 160;
+          const start = 1040, travel = 1340;
+          for (const layer of [wave, projectGate, projectContent]) {
+            const box = layer.getBoundingClientRect();
+            const origin = (x - box.left) + "px " + (y - box.top) + "px";
+            layer.style.setProperty("--source", origin);
+            play(layer, {"--reveal-distance": ["-85px", reach + "px"]}, start, travel,
+              "cubic-bezier(.36,.08,.54,1)");
+          }
+          play(wave, [
+            {opacity: 0}, {opacity: 1, offset: .18},
+            {opacity: .94, offset: .67}, {opacity: 0}
+          ], start, travel, "linear");
+          play(projectGate, {opacity: [1, 0]}, start + 210, 340);
+          play(projectContent, {opacity: [0, 1]}, start + 445, 330);
+          play(projectContent, {transform: ["scale(1.035)", "scale(1)"]},
+            start, travel, "cubic-bezier(.54,0,.22,1)");
+        } else {
+          // Remove the check completely before the keyhole can reappear.
+          projectContent.hidden = true;
+          projectGate.hidden = false;
+          message(status);
+          play(check, {strokeDashoffset: [0, 1], opacity: [1, 0]}, 0, 170);
+          play(shackle, {transform: [lifted, detached, shut]}, 30, 310);
+          play(hole, {opacity: [0, 1]}, 340, 125);
+          play(lock, {transform: ["scale(1)", "scale(.94)", "scale(1)"]}, 235, 220);
+          play(trail, {strokeDashoffset: [0, 1]}, 275, 405);
+          play(projectGate, {opacity: [0, 1], transform: ["translateY(-10px)", "translateY(0px)"]}, 85, 370);
+        }
+        motionPreference.addEventListener("change", finish);
+        window.addEventListener("orientationchange", finish);
+        await Promise.allSettled(animations.map(animation => animation.finished));
+      } finally {
+        motionPreference.removeEventListener("change", finish);
+        window.removeEventListener("orientationchange", finish);
+        for (const animation of animations) animation.cancel();
+        wave.hidden = true;
+        stage.classList.remove("is-sweeping");
+        for (const layer of [wave, projectGate, projectContent]) layer.style.removeProperty("--source");
+        displayProjects(open);
+        switching = false;
+      }
+    }
+    relock.addEventListener("click", () => switchProjects(false));
     try {
-      if (sessionStorage.getItem(sessionKey) === "granted") reveal();
+      if (sessionStorage.getItem(sessionKey) === "granted") displayProjects(true, false);
     } catch (_) { /* storage may be disabled */ }
     form.addEventListener("submit", async event => {
       event.preventDefault();
-      status.textContent = "";
+      if (unlock.disabled || switching) return;
+      message(status);
       input.removeAttribute("aria-invalid");
+      unlock.disabled = true;
+      let valid;
       try {
-        if ((await hash(input.value)) === expectedHash) {
-          reveal();
-          return;
-        }
+        valid = (await hash(input.value)) === expectedHash;
       } catch (_) {
-        status.textContent = "Access could not be checked in this browser.";
+        message(status, "Access could not be checked in this browser.", "Dieser Browser konnte das Passwort nicht prüfen.");
+        unlock.disabled = false;
         return;
       }
+      if (valid) {
+        await switchProjects(true);
+        return;
+      }
+      unlock.disabled = false;
       input.setAttribute("aria-invalid", "true");
-      status.textContent = "That password is not correct.";
+      message(status, "That password is not correct.", "Das Passwort stimmt nicht.");
       input.select();
+    });
+
+    const dialog = document.querySelector("#request-dialog");
+    const requestWindow = dialog.querySelector(".request-window");
+    const dispatch = dialog.querySelector(".dispatch");
+    const requestForm = dialog.querySelector(".request-form");
+    const sent = dialog.querySelector(".request-sent");
+    const notice = dialog.querySelector(".request-status");
+    const fallback = dialog.querySelector(".request-fallback");
+    const fields = requestForm.querySelectorAll("input[required], textarea[required]");
+    const submit = requestForm.querySelector('[type="submit"]');
+    request.addEventListener("click", () => {
+      dialog.showModal();
+      requestWindow.scrollTop = 0;
+    });
+    dialog.querySelector(".close-request").addEventListener("click", () => dialog.close());
+    sent.querySelector("button").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", () => {
+      if (!sent.hidden) {
+        requestForm.hidden = false;
+        sent.hidden = true;
+      }
+    });
+
+    // Keep the native dialog in the top layer throughout. Its scrollable window
+    // folds to the same size and position as the note inside the envelope.
+    async function sendLetter() {
+      const envelope = dispatch.querySelector(".envelope");
+      const animations = [];
+      const play = (element, frames, delay, duration, easing = "ease-in-out") => {
+        animations.push(element.animate(frames, {delay, duration, easing, fill: "both"}));
+      };
+      const finish = () => animations.forEach(animation => animation.finish());
+      const animate = dialog.open && !motionPreference.matches && !!envelope.animate;
+      try {
+        if (animate) {
+          dialog.addEventListener("close", finish);
+          motionPreference.addEventListener("change", finish);
+          window.addEventListener("orientationchange", finish);
+          requestWindow.inert = true;
+          dispatch.hidden = false;
+          const sheet = requestWindow.getBoundingClientRect();
+          const letter = envelope.getBoundingClientRect();
+          const folded = "translateY(" + (-letter.height * .38) + "px) scale(" +
+            (letter.width * .86 / sheet.width) + "," + (letter.height * .9 / sheet.height) + ")";
+          play(requestWindow, {transform: ["none", folded]}, 0, 530, "cubic-bezier(.55,0,.19,1)");
+          play(dialog.querySelector(".request-panel"), {opacity: [1, 0]}, 40, 260);
+          play(requestWindow, {opacity: [1, 0]}, 390, 140);
+          play(envelope, {opacity: [0, 1]}, 290, 210);
+          play(envelope, [
+            {transform: "translateY(65%) scale(.78)", easing: "cubic-bezier(.2,.8,.24,1)"},
+            {transform: "translateY(0) scale(1)", offset: .22},
+            {transform: "translateY(0) scale(1)", offset: .59, easing: "ease-in-out"},
+            {transform: "translate(-12%, 9%) rotate(-7deg) scale(1.04)", offset: .72, easing: "cubic-bezier(.45,0,.85,.58)"},
+            {transform: "translate(65vw, -65vh) rotate(19deg) scale(.38)"}
+          ], 280, 1610, "linear");
+          play(envelope.querySelector(".envelope-note"), {transform: ["translateY(-53%)", "translateY(0)"]}, 530, 380);
+          play(envelope.querySelector(".envelope-flap"), [
+            {transform: "rotateX(177deg)", zIndex: 0},
+            {transform: "rotateX(90deg)", zIndex: 0, offset: .49},
+            {transform: "rotateX(89deg)", zIndex: 3, offset: .5},
+            {transform: "rotateX(0deg)", zIndex: 3}
+          ], 850, 390);
+          play(envelope.querySelector(".envelope-seal"), [
+            {opacity: 0, transform: "scale(1.6)"},
+            {opacity: 1, transform: "scale(.92)", offset: .72},
+            {opacity: 1, transform: "scale(1)"}
+          ], 1150, 190);
+          await Promise.allSettled(animations.map(animation => animation.finished));
+        }
+      } catch {
+        // A missing animation feature must never turn a confirmed send into a retry.
+      } finally {
+        dialog.removeEventListener("close", finish);
+        window.removeEventListener("orientationchange", finish);
+        motionPreference.removeEventListener("change", finish);
+        for (const animation of animations) animation.cancel();
+        dispatch.hidden = true;
+        requestWindow.inert = false;
+        requestForm.reset();
+        requestForm.hidden = true;
+        sent.hidden = false;
+        requestWindow.scrollTop = 0;
+        if (dialog.open) {
+          sent.querySelector("h3").focus({preventScroll: true});
+        }
+      }
+    }
+    const requiredMessage = () => text("Please fill in this field.", "Bitte fülle dieses Feld aus.");
+    function validate(field) {
+      field.setCustomValidity("");
+      if (field.validity.valueMissing || (field !== input && !field.value.trim())) {
+        field.setCustomValidity(requiredMessage());
+      } else if (field.validity.typeMismatch) {
+        field.setCustomValidity(text("Please enter a valid email address.", "Bitte gib eine gültige E-Mail-Adresse ein."));
+      }
+    }
+    for (const field of [input, ...fields]) {
+      field.addEventListener("input", () => field.setCustomValidity(""));
+      field.addEventListener("invalid", () => validate(field));
+    }
+    document.addEventListener("site-language-change", () => {
+      changeVisibility(input.type === "text");
+      for (const [node, copy] of messages) node.textContent = text(...copy);
+      for (const field of [input, ...fields]) {
+        if (field.validity.customError) validate(field);
+      }
+    });
+    requestForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      if (requestForm.elements.botcheck.checked) return;
+      // The public key selects the Mailiy form. Recipient routing stays in Mailiy.
+      const payload = {
+        access_key: requestForm.elements.access_key.value,
+        subject: requestForm.elements.subject.value
+      };
+      for (const field of fields) {
+        payload[field.name] = field.value.trim();
+        if (!payload[field.name]) {
+          field.setCustomValidity(requiredMessage());
+          field.reportValidity();
+          return;
+        }
+      }
+      submit.disabled = true;
+      fallback.hidden = true;
+      for (const field of fields) field.readOnly = true;
+      requestForm.setAttribute("aria-busy", "true");
+      message(notice, "Sending request…", "Anfrage wird gesendet …");
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 25000);
+      try {
+        const response = await fetch(requestForm.action, {
+          method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"},
+          credentials: "omit", referrerPolicy: "strict-origin-when-cross-origin",
+          body: JSON.stringify(payload), signal: controller.signal, redirect: "error"
+        });
+        const result = await response.json();
+        if (response.ok && result.success === true) {
+          await sendLetter();
+          message(notice);
+        } else if (response.status === 429) {
+          message(notice, "The request limit has been reached. Please try again later.", "Zu viele Anfragen. Bitte versuche es später erneut.");
+        } else if (result.code === "origin_not_allowed") {
+          message(notice, "Requests from this website address are not enabled.", "Von dieser Webadresse aus sind keine Anfragen möglich.");
+        } else if (result.code === "missing_fields" || result.code === "invalid_body") {
+          message(notice, "Please check your email address and complete all three fields.", "Bitte prüfe deine E-Mail-Adresse und fülle alle drei Felder aus.");
+        } else {
+          message(notice, "The form couldn’t accept your request. Please try again later.", "Die Anfrage konnte nicht angenommen werden. Bitte versuche es später erneut.");
+        }
+      } catch {
+        message(notice, "We couldn’t confirm delivery. Please try again later.", "Wir konnten die Zustellung nicht bestätigen. Bitte versuche es später erneut.");
+      } finally {
+        clearTimeout(timer);
+        submit.disabled = false;
+        fallback.hidden = !notice.textContent;
+        for (const field of fields) field.readOnly = false;
+        requestForm.removeAttribute("aria-busy");
+      }
     });
   }
 
@@ -540,12 +923,20 @@
     const panel = menu.querySelector(".site-menu-panel");
     const setOpen = open => {
       toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+      siteLanguage.updateControls();
       panel.hidden = !open;
       menu.classList.toggle("is-open", open);
     };
     toggle.addEventListener("click", () => setOpen(panel.hidden));
-    panel.addEventListener("click", () => setOpen(false));
+    panel.addEventListener("click", event => {
+      if (event.target.closest("a, button")) setOpen(false);
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !panel.hidden) {
+        setOpen(false);
+        toggle.focus({preventScroll: true});
+      }
+    });
     document.addEventListener("click", event => {
       if (!menu.contains(event.target)) setOpen(false);
     });

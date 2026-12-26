@@ -3,17 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project Overview — Bennett Mende</title>
-<meta name="description" content="Private project overview for Bennett Mende's work and case studies.">
+<title data-de="Projektübersicht — Bennett Mende">Project Overview — Bennett Mende</title>
+<meta name="description" data-de-content="Geschützte Übersicht der Projekte, Fallstudien und Arbeitsproben von Bennett Mende." content="Private project overview for Bennett Mende's work and case studies.">
 <meta name="theme-color" content="#fff0db">
 <script src="theme.js"></script>
+<script src="language.js" defer></script>
 <link rel="icon" href="assets/favicon.svg?v=mountain-inter" type="image/svg+xml" sizes="any">
 <link rel="preload" href="assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="projects.css">
 </head>
-<body class="projects-page-body">
+<body class="overview projects-page-body">
 
 <div class="frame" aria-hidden="true">
   <div class="frame-border"></div>
@@ -27,73 +29,238 @@
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu-panel" aria-label="Open navigation">
     <span></span><span></span><span></span>
   </button>
-  <nav class="site-menu-panel" id="site-menu-panel" aria-label="Site navigation" hidden>
-    <a href="index.html">Overview</a>
-    <a href="projects.html" aria-current="page">Project Overview</a>
+  <nav class="site-menu-panel" id="site-menu-panel" aria-label="Site navigation" data-de-aria-label="Seitennavigation" hidden>
+    <a href="index.html" data-de="Startseite">Overview</a>
+    <a href="projects.html" aria-current="page" data-de="Projektübersicht">Project Overview</a>
   </nav>
 </div>
 
-<a class="skip" href="#project-access">Skip to project access</a>
+<a class="skip" href="#project-access" data-de="Zum Projektzugang">Skip to project access</a>
 
 <header class="dwg-header">
-  <a class="wordmark" href="index.html" aria-label="Bennett Mende – overview">
+  <a class="wordmark" href="index.html" aria-label="Bennett Mende – overview" data-de-aria-label="Bennett Mende – Startseite">
     <img src="assets/bennett-mende-inter.svg" width="124" height="72" alt="Bennett Mende">
   </a>
-  <nav class="dwg-nav" aria-label="Pages">
-    <a href="index.html">Overview</a>
-    <a href="projects.html" aria-current="page">Project Overview</a>
+  <nav class="dwg-nav page-links" aria-label="Pages" data-de-aria-label="Seiten">
+    <a href="index.html" data-de="Startseite">Overview</a>
+    <a href="projects.html" aria-current="page" data-de="Projekte">Project Overview</a>
   </nav>
 </header>
 
 <main class="projects-page">
-  <section class="projects-intro" aria-labelledby="projects-title">
-    <h1 id="projects-title">Project Overview</h1>
-    <p>A private space for selected projects, case studies and work samples.</p>
+  <section class="project-panorama" aria-labelledby="projects-title">
+    <div class="project-heading">
+      <h1 id="projects-title" data-de="Projektübersicht">Project Overview</h1>
+      <p data-de="Ausgewählte Projekte, Fallstudien und Arbeitsproben.">Selected projects, case studies and work samples.</p>
+    </div>
+    <svg class="summit" viewBox="0 0 640 330" fill="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="valley" x2="0" y2="1">
+          <stop stop-color="var(--ridge-light)"/><stop offset="1" stop-color="var(--ridge-dark)"/>
+        </linearGradient>
+        <linearGradient id="cliff" x1="0" x2=".8" y1="0" y2="1">
+          <stop stop-color="var(--ridge-mid)"/><stop offset="1" stop-color="var(--ridge-dark)"/>
+        </linearGradient>
+        <linearGradient id="enamel" x1="0" x2=".35" y1="0" y2="1">
+          <stop stop-color="var(--ice)"/><stop offset="1" stop-color="var(--shine)"/>
+        </linearGradient>
+        <radialGradient id="halo">
+          <stop stop-color="var(--shine)" stop-opacity=".85"/><stop offset="1" stop-color="var(--shine)" stop-opacity="0"/>
+        </radialGradient>
+        <path id="pine" d="M0 0l-5 14 3-1-6 13 4-1-7 14 10-2v6h2v-6l10 2-7-14 4 1-6-13 3 1Z"/>
+        <path id="trail" pathLength="1" d="M176 337c16-34 154-26 151-47-2-15-80-9-67-26 12-15 119-16 109-33-6-10-47-7-43-19 3-9 37-16 37-29"/>
+        <path id="spark" d="M0-5Q0 0 4 0Q0 0 0 5Q0 0-4 0Q0 0 0-5" fill="currentColor" stroke="currentColor" stroke-width="1.2"/>
+      </defs>
+      <circle cx="363" cy="123" r="151" fill="url(#halo)"/>
+      <g class="summit-stars" color="#f0fbff">
+        <use href="#spark" x="143" y="106"/><use href="#spark" x="439" y="54"/><use href="#spark" x="572" y="96"/>
+        <path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M195 53h.1M116 132h.1M499 111h.1M483 31h.1M617 65h.1M150 76h.1M319 45h.1M70 97h.1M248 87h.1M535 61h.1M402 30h.1M480 80h.1M241 29h.1"/>
+      </g>
+      <circle cx="205" cy="137" r="73" fill="url(#halo)"/>
+      <circle cx="205" cy="137" r="38" fill="var(--ice)"/>
+      <g class="summit-birds" stroke="var(--ridge-dark)" stroke-width="2.1" stroke-linecap="round">
+        <path d="M93 112q8-2 13 4 3-7 11-8m5-18q7 0 10 5 4-6 10-6m-13 34q5-1 9 3 2-5 7-5"/>
+      </g>
+      <g fill="var(--ice)" opacity=".65">
+        <path d="M130 154h110l-38-4-31 1-12-5-16 5Z"/>
+        <path d="M403 129h193l-62-4-18-6-21 1-15-4-21 5-34 2Z"/>
+      </g>
+      <path d="M0 247l74-37 34 3 61-43 25 10 80-50 47 41 59-21 48 19 75-55 23 23 17-3 47 41 50-8v170H0Z" fill="var(--ridge-light)" opacity=".66"/>
+      <path d="M0 271l85-44 66-33 42 13 42-29 46 27 68-34 29 5 41-13 16 6 76-37 52 33 23-10 54 24v151H0Z" fill="url(#valley)"/>
+      <path d="M0 297l94-28 79-47 20 9 47-17 63-24 41-29 25-2 18 7 28 26 37 15 34 23 60-27 94 32v95H0Z" fill="url(#cliff)"/>
+      <path d="M173 222l20 9 47-17 63-24 41-29 25-2-34 18-40 32-37 6-76 40 14-16-72 34Z" fill="var(--ridge-light)" opacity=".83"/>
+      <path d="M403 187l57 57 42-8-50-29-37-15-27-25Z" fill="var(--ridge-dark)" opacity=".68"/>
+      <path d="M0 330v-22l51-23 42-16 54 2 44 24 65 35M372 330l70-38 39-12 25-18 25-4 61-44 48-15v131Z" fill="var(--ridge-dark)"/>
+      <g class="pine-grove" fill="var(--ridge-dark)">
+        <g transform="translate(79 245) scale(.8)" style="--gust: -4.56s"><use href="#pine"/></g>
+        <g transform="translate(96 222) scale(1.2)" style="--gust: -4.47s"><use href="#pine"/></g>
+        <g transform="translate(115 244) scale(.75)" style="--gust: -4.36s"><use href="#pine"/></g>
+        <g transform="translate(128 235) scale(1)" style="--gust: -4.29s"><use href="#pine"/></g>
+        <g transform="translate(144 254) scale(.58)" style="--gust: -4.20s"><use href="#pine"/></g>
+        <g transform="translate(494 238) scale(.82)" style="--gust: -2.26s"><use href="#pine"/></g>
+        <g transform="translate(516 216) scale(1.15)" style="--gust: -2.13s"><use href="#pine"/></g>
+        <g transform="translate(534 230) scale(.8)" style="--gust: -2.03s"><use href="#pine"/></g>
+        <g transform="translate(558 180) scale(1.48)" style="--gust: -1.90s"><use href="#pine"/></g>
+        <g transform="translate(580 188) scale(1.1)" style="--gust: -1.78s"><use href="#pine"/></g>
+        <g transform="translate(612 153) scale(1.6)" style="--gust: -1.60s"><use href="#pine"/></g>
+        <g transform="translate(635 172) scale(1)" style="--gust: -1.47s"><use href="#pine"/></g>
+      </g>
+      <g stroke="var(--ice)" stroke-linecap="round">
+        <use href="#trail" stroke-width="2.5" stroke-dasharray=".009 .015" opacity=".8"/>
+        <use href="#trail" class="lit-trail" stroke-width="3.5" stroke-dasharray="1" stroke-dashoffset="1"/>
+      </g>
+      <g stroke="var(--ice)" fill="var(--ridge-dark)" stroke-width="2.6">
+        <circle cx="309" cy="282" r="4.3"/><circle cx="367" cy="236" r="4.3"/><circle cx="363" cy="183" r="4.3"/>
+      </g>
+      <g class="summit-lock" stroke="var(--metal)" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="363" cy="112" r="56" fill="var(--ice)" fill-opacity=".29" stroke="var(--ice)" stroke-opacity=".9" stroke-width="1.5"/>
+        <circle cx="363" cy="112" r="66" stroke="var(--metal)" stroke-dasharray="1 6" opacity=".55"/>
+        <path d="M288 112h16m118 0h16m-75-73v13" stroke-width="1.7"/>
+        <g class="shackle">
+          <path d="M343 111V92a20 20 0 0 1 40 0v19" stroke-width="11"/>
+          <path d="M343 111V92a20 20 0 0 1 40 0v19" stroke="var(--ice)" stroke-width="4"/>
+        </g>
+        <rect x="331" y="104" width="64" height="48" rx="8" fill="url(#enamel)" stroke-width="4"/>
+        <path class="keyhole" fill="var(--metal)" d="M360 129a6 6 0 1 1 6 0l2 10h-10Z"/>
+        <path class="lock-check" d="m349 127 10 10 18-20" stroke-width="5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      </g>
+    </svg>
   </section>
 
-  <section class="sheet-section project-gate" id="project-access" data-project-gate data-password-hash="4ff34203fb0f615c35ac3db817779a59c5575a002192e0709014c7554c521866" aria-labelledby="project-access-title">
-    <div class="gutter"><span class="tag-bubble" aria-label="Protected projects">▣</span></div>
-    <div class="section-inner">
-      <div class="section-head">
-        <h2 id="project-access-title">Private Projects</h2>
+  <div class="project-stage">
+  <section class="project-gate" id="project-access" data-project-gate data-password-hash="4ff34203fb0f615c35ac3db817779a59c5575a002192e0709014c7554c521866" aria-label="Private projects" data-de-aria-label="Geschützte Projekte">
+    <form class="project-access-form" id="project-access-form" method="post">
+      <label for="project-password" data-de="Passwort">Access password</label>
+      <div class="password-field">
+        <input id="project-password" name="password" type="password" autocomplete="current-password" aria-describedby="project-status" required>
+        <button type="button" class="show-password" aria-label="Show password">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3.2"/><path class="eye-slash" d="M3 3l18 18"/>
+          </svg>
+        </button>
       </div>
-      <p class="project-intro">Enter the access password to view the project overview.</p>
-      <form class="project-access-form" id="project-access-form">
-        <label for="project-password">Access password</label>
-        <div class="project-form-row">
-          <input id="project-password" name="password" type="password" autocomplete="current-password" required>
-          <button type="submit">Unlock projects</button>
+      <p class="project-status" id="project-status" role="status"></p>
+      <div class="access-actions">
+        <button type="submit" class="primary-action">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>
+          <span data-de="Projekte öffnen">Unlock projects</span>
+        </button>
+        <button type="button" class="request-access" aria-haspopup="dialog" aria-controls="request-dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <span data-de="Zugang anfragen">Request access</span>
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <section class="project-content" data-project-content id="projects" aria-labelledby="project-content-title" hidden>
+    <div class="section-head">
+      <h2 tabindex="-1" id="project-content-title" data-de="Ausgewählte Arbeiten">Selected work</h2>
+      <button type="button" class="lock-projects" data-de="Projekte sperren">Lock projects</button>
+    </div>
+    <div class="project-search" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input id="project-search" type="search" aria-controls="project-grid" autocomplete="off"
+        aria-label="Search projects and categories" data-de-aria-label="Projekte und Kategorien durchsuchen"
+        placeholder="Search projects…" data-de-placeholder="Projekte suchen …">
+    </div>
+    <div class="project-grid" id="project-grid">
+      <!-- Copy one card per folder. Add project names as <li> elements inside its list. -->
+      <a class="folder-card" href="https://drive.proton.me/urls/XBQRRJG66M#RKdxATGyKhVk" target="_blank" rel="noopener noreferrer"
+        data-keywords="Python Projekte projects code coding programming programmierung skripte scripts py">
+        <div class="folder-art">
+          <svg viewBox="0 0 480 200" aria-hidden="true"><use href="assets/project-art.svg#python"/></svg>
         </div>
-        <p class="project-status" id="project-status" role="status" aria-live="polite"></p>
-      </form>
+        <div class="folder-caption">
+          <h3 data-de="Python-Projekte">Python projects</h3>
+          <span data-de="Ordner in Proton Drive öffnen">Open folder in Proton Drive</span>
+        </div>
+        <ul class="folder-projects"></ul>
+      </a>
+      <a class="folder-card" href="https://drive.proton.me/urls/1CYQ8ZDXG0#Mopv7V3ZdDO8" target="_blank" rel="noopener noreferrer"
+        data-keywords="CAD Konstruktion Konstruktionsprojekte Modelle 3D models design engineering projects mechanical Produktentwicklung Solid Edge Fusion">
+        <div class="folder-art">
+          <svg viewBox="0 0 480 200" aria-hidden="true"><use href="assets/project-art.svg#cad"/></svg>
+        </div>
+        <div class="folder-caption">
+          <h3 data-de="Konstruktionsprojekte &amp; CAD-Modelle">Engineering design &amp; CAD models</h3>
+          <span data-de="Ordner in Proton Drive öffnen">Open folder in Proton Drive</span>
+        </div>
+        <ul class="folder-projects"></ul>
+      </a>
     </div>
+    <p class="search-feedback" role="status"></p>
+    <p class="folder-hint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="2.5"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 2v3"/></svg>
+      <span data-de="Für die Ordner gilt dasselbe Passwort wie für die Projektübersicht.">Use your Project Overview password to open the folders.</span>
+    </p>
   </section>
 
-  <section class="sheet-section project-content" data-project-content id="projects" aria-labelledby="project-content-title" hidden>
-    <div class="gutter"><span class="tag-bubble" aria-label="Project index">✦</span></div>
-    <div class="section-inner">
-      <div class="section-head">
-        <h2 id="project-content-title">Selected Work</h2>
-      </div>
-      <div class="project-grid">
-        <article class="project-card">
-          <span class="project-number">01</span>
-          <h3>Project placeholder</h3>
-          <p>Add a concise project summary, your contribution and the outcome here.</p>
-        </article>
-        <article class="project-card">
-          <span class="project-number">02</span>
-          <h3>Project placeholder</h3>
-          <p>Use this space for a second case study, portfolio link or work sample.</p>
-        </article>
-        <article class="project-card">
-          <span class="project-number">03</span>
-          <h3>Project placeholder</h3>
-          <p>Replace this card with another project when you are ready to publish it.</p>
-        </article>
+  </div>
+  <div class="unlock-wave" aria-hidden="true" hidden></div>
+
+  <dialog id="request-dialog" aria-labelledby="request-title" aria-describedby="request-info">
+    <div class="dispatch" hidden aria-hidden="true">
+      <div class="envelope">
+        <div class="envelope-lining"></div>
+        <div class="envelope-note">
+          <svg viewBox="0 0 90 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+            <path d="M1 21 18 9l8 5L43 2l13 11 8-6 25 14H1Zm31-11 7 1 4-3 5 4 5-2"/>
+          </svg>
+        </div>
+        <div class="envelope-pocket"></div>
+        <div class="envelope-flap"></div>
+        <svg class="envelope-seal" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="19" fill="var(--ridge-dark)"/>
+          <circle cx="20" cy="20" r="16" fill="none" stroke="var(--shine)"/>
+          <path d="m9 23 6-7 3 3 5-6 8 10H9Z" fill="none" stroke="var(--ice)" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
       </div>
     </div>
-  </section>
+    <div class="request-window">
+    <div class="request-panel">
+      <header class="request-heading">
+        <svg viewBox="0 0 480 120" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" fill="none">
+          <circle cx="345" cy="62" r="30" fill="var(--ice)" opacity=".82"/>
+          <path d="M0 94l55-16 97 25 64-15 35 6 51-24 26 12 41-22 52 19 59-29v70H0Z" fill="var(--ridge-light)" opacity=".66"/>
+          <path d="M0 99l53-5 29 8 28-2 58 13 71-12 79-7 48-19 32 9 47-20 35 12v44H0Z" fill="var(--ridge-mid)" opacity=".64"/>
+          <path d="M0 110l55-5 86 13 77-1 93-7 60-17 25 3 52-23 32 12v35H0Z" fill="var(--ridge-dark)" opacity=".7"/>
+          <path d="M254 81q39 0 56-23c17-23-20-23-8 0 13 24 62-6 76-14" stroke="var(--metal)" stroke-dasharray="4 4" stroke-width="1.6"/>
+          <path d="m379 41 34-13-13 32-5-13-16-6Zm16 6 18-19" stroke="var(--metal)" fill="var(--ice)" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <h2 id="request-title" data-de="Zugang anfragen">Request access</h2>
+        <button type="button" class="close-request" aria-label="Close request" data-de-aria-label="Anfrage schließen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+      </header>
+      <form class="request-form" action="https://mailiy.com/api/submit" method="post">
+        <input type="hidden" name="access_key" value="8219dbda-ad7d-4deb-871b-4476cd570de3">
+        <input type="hidden" name="subject" value="Bennett Mende · Anfrage für Projektzugang">
+        <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+        <p id="request-info" data-de="Ich prüfe jede Anfrage persönlich. Wenn ich den Zugang freigebe, schicke ich dir das Passwort per E-Mail.">I review each request personally. If approved, I’ll send the password to your email address.</p>
+        <label><span data-de="E-Mail-Adresse">Email address</span><input name="email" type="email" maxlength="254" autocomplete="email" required></label>
+        <label><span data-de="Vollständiger Name">Full name</span><input name="name" autocomplete="name" maxlength="100" required></label>
+        <label><span data-de="Grund für die Anfrage">Reason for access</span><textarea name="reason" rows="3" maxlength="1500" required placeholder="What would you like to see?" data-de-placeholder="Welche Projekte interessieren dich?"></textarea></label>
+        <p class="request-privacy"><span data-de="Deine Angaben werden über">Your details go through</span> <a href="https://mailiy.com/" rel="noopener noreferrer" target="_blank">Mailiy</a> <span data-de="zur Prüfung an mein Gmail-Postfach gesendet.">to my Gmail inbox for review.</span>
+          <a href="datenschutz.html#mailiy" target="_blank" rel="noopener" data-de="Datenschutzerklärung">Privacy Policy</a>
+        </p>
+        <p class="request-status" role="status"></p>
+        <p class="request-fallback" hidden><span data-de="Alternativ kannst du mir">Alternatively,</span> <a href="mailto:contact.bennettmende@gmail.com?subject=Project%20access%20request" data-de-href="mailto:contact.bennettmende@gmail.com?subject=Anfrage%20zum%20Projektzugang" data-de="direkt eine E-Mail schreiben">email me directly</a>.</p>
+        <button type="submit" class="primary-action"><span data-de="Anfrage senden">Send request</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 18-7-7 18-3-8-8-3Zm8 3L21 3"/></svg>
+        </button>
+      </form>
+      <div class="request-sent" hidden>
+        <h3 tabindex="-1" data-de="Anfrage gesendet">Request sent</h3>
+        <p data-de="Danke für dein Interesse. Ich prüfe deine Anfrage und melde mich per E-Mail.">Thanks for your interest. I’ll review your request and reply by email.</p>
+        <button class="primary-action" type="button" data-de="Fertig">Done</button>
+      </div>
+    </div>
+    </div>
+  </dialog>
+  <footer class="privacy-footer">
+    <a href="datenschutz.html" data-de="Datenschutzerklärung">Privacy Policy</a>
+  </footer>
 </main>
 
 <script src="script.js" defer></script>

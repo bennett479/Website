@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" stroke="currentColor" stroke-width=".8" fill="none"/>
+    </pattern>
+    <path id="fir" d="M0 0l-4 10 2-1-5 10 4-2-6 12 8-2v5h2v-5l8 2-6-12 4 2-5-10 2 1Z"/>
+    <g id="range">
+      <circle cx="92" cy="74" r="37" fill="var(--ice)"/>
+      <path fill="var(--ridge-light)" d="m0 111 53-34 40 22 70-56 81 59 64-34 15 8 52-25 34 31 16-9 55 27v100H0Z"/>
+      <path fill="var(--ice)" opacity=".55" d="m116 80 47-37 34 25-16-5 3 8-23-15-7 12-6-5ZM345 66l30-15 34 31-31-18-8 1 4-8Z"/>
+      <path fill="var(--ridge-mid)" d="m0 96 81 42 57-28 91 23 62-25 49 17 58-38 21 9 61-27v131H0Z"/>
+      <g fill="var(--ridge-dark)">
+        <path d="m0 133 66 23 36-4 100 37 96-20 36-19 35 5 88-38 23 3v80H0Z"/>
+        <use href="#fir" transform="translate(22 91) scale(1.7)"/><use href="#fir" transform="translate(43 118) scale(1.1)"/>
+        <use href="#fir" transform="translate(59 129) scale(.9)"/><use href="#fir" transform="translate(84 122) scale(1.1)"/>
+        <use href="#fir" transform="translate(396 116)"/><use href="#fir" transform="translate(419 93) scale(1.5)"/>
+        <use href="#fir" transform="translate(441 102) scale(.9)"/><use href="#fir" transform="translate(467 62) scale(2)"/>
+      </g>
+    </g>
+  </defs>
+  <symbol id="python" viewBox="0 0 480 200">
+    <use href="#range"/>
+    <g fill="none" stroke="var(--button)" stroke-linecap="round" stroke-width="1.6">
+      <path d="M34 57q6-2 10 3 3-6 9-6m-2-14q6 0 8 4 4-6 9-5"/>
+      <path d="M84 118h43m-20-20v40m257-96h39m-20-20v40" opacity=".48" stroke-dasharray="3 4"/>
+    </g>
+    <g transform="translate(122 26)">
+      <rect x="5" y="7" width="238" height="148" rx="9" fill="#060f27" opacity=".24"/>
+      <rect width="238" height="148" rx="9" fill="var(--metal)" stroke="var(--ice)" stroke-width="1.6"/>
+      <path d="M0 26h238M30 26v122" stroke="var(--ice)" opacity=".32"/>
+      <circle cx="14" cy="13" r="3" fill="var(--ice)"/><circle cx="25" cy="13" r="3" fill="var(--shine)"/><circle cx="36" cy="13" r="3" fill="var(--ridge-light)"/>
+      <g fill="none" stroke-width="5" stroke-linecap="round">
+        <path d="M13 44h3m-3 17h3m-3 17h3m-3 17h3m-3 17h3m-3 17h3" stroke="var(--ice)" opacity=".35"/>
+        <path d="M46 44h28m11 0h42M60 78h17m31 0h27M73 95h14m-27 17h24" stroke="var(--shine)"/>
+        <path d="M46 61h16m10 0h55M86 78h12m-1 17h22m-25 17h37m-85 17h11" stroke="var(--ice)"/>
+        <path d="M60 61h2m4 68h34m10 0h9" stroke="var(--ridge-light)"/>
+      </g>
+      <g transform="translate(150 42)">
+        <path fill="var(--ice)" d="M13 16V9Q13 1 31 1T49 10v12q0 9-10 9H23q-12 0-12 12v5Q0 48 0 32t10-16h21v-3H13Z"/>
+        <path fill="var(--shine)" transform="rotate(180 31 33)" d="M13 16V9Q13 1 31 1T49 10v12q0 9-10 9H23q-12 0-12 12v5Q0 48 0 32t10-16h21v-3H13Z"/>
+        <g fill="var(--metal)"><circle cx="21" cy="8" r="2.5"/><circle cx="41" cy="58" r="2.5"/></g>
+      </g>
+      <path d="M165 121l6 5-6 5m12-1h12" stroke="var(--shine)" stroke-width="3" fill="none"/>
+    </g>
+  </symbol>
+  <symbol id="cad" viewBox="0 0 480 200">
+    <path d="M0 0h480v200H0z" fill="url(#grid)" opacity=".36"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.1" opacity=".74">
+      <path d="M84 92l205 100m-211-77 205-99M327 36l120 58M186 31l222 109" stroke-dasharray="5 5"/>
+      <path d="M113 84 54 113m71-12-47 23m-9-18 25 12m-29-7 8-10m16 22 9-11M350 56l43-21m-2 57 33-16m-42-34 34 39m-41-38 13-4m21 44 14-4"/>
+      <path d="m38 164 30-15m-30 15v-32m0 32 29 14m-35-41 6-7 5 7m16 12h10l-5 8m-1 12 5 9-10-1"/>
+      <circle cx="103" cy="39" r="18"/><circle cx="103" cy="39" r="10"/><path d="M77 39h52m-26-26v52"/>
+      <path d="M366 151h78m-39-30v60" stroke-dasharray="4 4"/><circle cx="405" cy="151" r="20"/>
+    </g>
+    <g stroke="var(--metal)" stroke-linejoin="round" stroke-width="2">
+      <path fill="var(--ridge-dark)" opacity=".22" stroke="none" d="m108 121 131 68 156-72-131-65Z"/>
+      <path fill="var(--ridge-mid)" d="m101 98 133 65v17l-133-65Z"/>
+      <path fill="var(--ridge-light)" d="m234 163 145-70v17l-145 70Z"/>
+      <path fill="var(--ice)" d="m101 98 145-70 133 65-145 70Z"/>
+      <g fill="var(--metal)" stroke="none">
+        <ellipse cx="145" cy="98" rx="11" ry="5.5"/><ellipse cx="235" cy="142" rx="11" ry="5.5"/>
+        <ellipse cx="336" cy="93" rx="11" ry="5.5"/><ellipse cx="245" cy="49" rx="11" ry="5.5"/>
+      </g>
+      <path fill="var(--ridge-mid)" d="m180 98 32 16 91-44-31-15Z"/>
+      <path fill="var(--shine)" d="M180 98V72c0-25 20-48 40-54 9-3 15-2 23 2l30 15-62 79Z"/>
+      <path fill="var(--ridge-light)" fill-rule="evenodd" d="M211 114V86c0-25 21-48 41-54 24-7 38 6 38 27v17l-79 38Zm22-35c0 12 8 16 18 11 11-6 20-20 20-32 0-11-8-15-19-10s-19 19-19 31Z"/>
+      <path fill="var(--metal)" d="M233 79c0-12 8-26 19-31s19-1 19 10c0 12-9 26-20 32-10 5-18 1-18-11Z"/>
+      <path fill="var(--ice)" stroke="none" d="M235 79c0-11 8-25 18-29 1 10-7 26-17 32Z"/>
+      <path fill="var(--shine)" d="m203 71-45 38 15 7 30-23Z"/>
+      <path fill="var(--ridge-mid)" d="m173 116 38-18V78Z"/>
+      <path fill="var(--ice)" d="m211 78-8-7-45 38 15 7Z"/>
+      <path fill="var(--shine)" d="m266 85 34 25 13-6-36-26Z"/>
+      <path fill="var(--ridge-mid)" d="m266 85 34 25-34-1Z"/>
+    </g>
+    <path d="m179 34 154 74" stroke="var(--ice)" stroke-dasharray="8 4 2 4" stroke-width="1.2"/>
+  </symbol>
+</svg>
